@@ -100,7 +100,7 @@
   /* ================= I18N — the site ALWAYS starts in English ================= */
   var ES = {
     'top.msg': 'Agendando instalaciones de primavera en NY • NJ • CT.', 'top.cta': 'Pide tu presupuesto gratis →',
-    'nav.home': 'Inicio', 'h8.t1': 'Calidad y Diseño', 'h8.t2': 'Hechos para Durar', 'h8.lead': 'A&amp;A Wood Flooring, Inc. ofrece servicios de pisos residenciales y comerciales con precisión y dedicación. Desde una simple reparación hasta una instalación completa, tenemos licencia y seguro para cualquier proyecto. Llama al (917) 930-4105 y pide tu presupuesto gratis.', 'h8.services': 'Nuestros Servicios', 'h8.s1': 'Años de experiencia', 'h8.s2': 'Pisos terminados', 'h8.s3': 'Con licencia y seguro', 'h8.s4': 'Lijado sin polvo', 'nav.transform': 'Antes y Después', 'nav.projects': 'Proyectos',
+    'nav.home': 'Inicio', 'h8.lead': 'A&amp;A Wood Flooring, Inc. ofrece servicios de pisos residenciales y comerciales con precisión y dedicación. Desde una simple reparación hasta una instalación completa, tenemos licencia y seguro para cualquier proyecto. Llama al (917) 930-4105 y pide tu presupuesto gratis.', 'h8.services': 'Nuestros Servicios', 'h8.s1': 'Años de experiencia', 'h8.s2': 'Pisos terminados', 'h8.s3': 'Con licencia y seguro', 'h8.s4': 'Lijado sin polvo', 'nav.transform': 'Antes y Después', 'nav.projects': 'Proyectos',
     'b.kicker': 'Con licencia y seguro · NY · NJ · CT', 'b.title': 'Pisos,<br><span class="red-tx">perfectos.</span>', 'b.lead': 'Instalación de madera, espiga a medida, lijado sin polvo HEPA y restauración — desde una simple reparación hasta una instalación completa, bien hecho desde la primera vez.', 'b.see': 'Ver proyectos ↓',
     'b.crew': 'Conoce a nuestro jefe de equipo', 'b.v1': 'Mira nuestro trabajo', 'b.v2': '10 videos reales en obra', 'b.rate': 'de clientes verificados en el Tri-State', 'b.quick': 'Presupuesto al instante', 'b.areas': 'Vamos a tu casa', 'b.areas2': 'Presupuesto gratis en sitio · Base en Meriden, CT',
     'ba.kicker': 'Antes y después', 'ba.title': 'Arrastra para Ver la <span class="red-tx">Transformación</span>', 'ba.p1': 'Borde decorativo', 'ba.p2': 'Escalera', 'ba.during': 'Durante la instalación', 'ba.after': 'Terminado',
@@ -177,8 +177,8 @@
     es: ['Pisos de Madera', 'Diseños en Espiga', 'Lijado sin Polvo', 'Tintes a Medida', 'Escaleras y Molduras', 'Vinilo de Lujo']
   };
   var MSG = {
-    en: { req: 'Please fill out all required fields: Name, Phone Number and Project Location.', sending: 'Sending…', ok: 'Thank you! Your request was sent. An estimator will contact you shortly.', fail: 'We couldn’t send the form. Please call (917) 930-4105 or use WhatsApp.', play: 'Play video: ' },
-    es: { req: 'Completa los campos obligatorios: Nombre, Teléfono y Ubicación del proyecto.', sending: 'Enviando…', ok: '¡Gracias! Tu solicitud fue enviada. Un estimador te contactará pronto.', fail: 'No pudimos enviar el formulario. Llama al (917) 930-4105 o usa WhatsApp.', play: 'Ver video: ' }
+    en: { req: 'Please fill out all required fields: Name, Phone Number and Project Location.', sending: 'Sending…', ok: 'Thank you! Your request was sent. An estimator will contact you shortly.', fail: 'We couldn’t reach our form service, so we opened your email app with your request already written — just press Send. You can also call (917) 930-4105 or use WhatsApp.', local: 'You opened the page as a local file, so we opened your email app with your request already written — just press Send. (The form sends automatically once the site is online.)', activate: 'The form still needs a one-time activation: the owner must confirm the FormSubmit email sent to aawoodflooring22@gmail.com. Meanwhile we opened your email app with your request — just press Send.', play: 'Play video: ' },
+    es: { req: 'Completa los campos obligatorios: Nombre, Teléfono y Ubicación del proyecto.', sending: 'Enviando…', ok: '¡Gracias! Tu solicitud fue enviada. Un estimador te contactará pronto.', fail: 'No pudimos conectar con el servicio del formulario, así que abrimos tu correo con la solicitud ya escrita — solo presiona Enviar. También puedes llamar al (917) 930-4105 o usar WhatsApp.', local: 'Abriste la página como archivo local, así que abrimos tu correo con la solicitud ya escrita — solo presiona Enviar. (El formulario envía automáticamente cuando el sitio está en internet.)', activate: 'El formulario necesita una activación única: el dueño debe confirmar el correo de FormSubmit enviado a aawoodflooring22@gmail.com. Mientras tanto abrimos tu correo con la solicitud — solo presiona Enviar.', play: 'Ver video: ' }
   };
 
   var lang = 'en';
@@ -785,22 +785,51 @@
   function data() {
     return { property: val('pt'), service: val('cs'), name: val('nm'), phone: val('ph'), email: val('em'), location: val('lc'), area: val('ar'), notes: val('nt') };
   }
+  function summary(d) {
+    var es = lang === 'es';
+    return (es ? 'Solicitud de presupuesto gratis' : 'Free estimate request') + '\n\n' +
+      (es ? 'Nombre: ' : 'Name: ') + d.name + '\n' + (es ? 'Teléfono: ' : 'Phone: ') + d.phone + '\n' +
+      'Email: ' + (d.email || '-') + '\n' + (es ? 'Ubicación: ' : 'Location: ') + d.location + '\n' +
+      (es ? 'Propiedad: ' : 'Property: ') + d.property + '\n' + (es ? 'Servicio: ' : 'Service: ') + d.service + '\n' +
+      (es ? 'Área: ' : 'Area: ') + (d.area ? d.area + ' sq ft' : '-') + '\n' + (es ? 'Detalles: ' : 'Details: ') + (d.notes || '-');
+  }
+  // Fallback that always works: open the visitor's email app with the request already written.
+  function openMail(d) {
+    var subject = 'Free Estimate Request - ' + d.name + ' (' + d.location + ')';
+    window.location.href = 'mailto:aawoodflooring22@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(summary(d));
+  }
+  function showFallback(kind, d) {
+    msg.className = 'form-msg';
+    msg.textContent = MSG[lang][kind];
+    openMail(d);
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (document.getElementById('hp').value) return;
     var d = data(); msg.className = 'form-msg';
     if (!d.name || !d.phone || !d.location) { msg.textContent = MSG[lang].req; return; }
+    // FormSubmit does not accept forms opened as a local file (double-click): go straight to email.
+    if (location.protocol === 'file:') { showFallback('local', d); return; }
     msg.textContent = MSG[lang].sending;
+    var btn = form.querySelector('[type=submit]'); btn.disabled = true;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
     fetch('https://formsubmit.co/ajax/aawoodflooring22@gmail.com', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, signal: ctrl ? ctrl.signal : undefined,
       body: JSON.stringify({
         name: d.name, phone: d.phone, email: d.email || 'Not provided', property_type: d.property, service: d.service,
         location: d.location, square_footage: d.area ? d.area + ' sq ft' : 'Not specified', notes: d.notes || 'None',
-        language: lang.toUpperCase(), _subject: 'New Free Estimate Request - ' + d.name + ' (' + d.location + ')', _template: 'table'
+        language: lang.toUpperCase(), _subject: 'New Free Estimate Request - ' + d.name + ' (' + d.location + ')', _template: 'table', _captcha: 'false'
       })
-    }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function () { msg.className = 'form-msg ok'; msg.textContent = MSG[lang].ok; form.reset(); })
-      .catch(function () { msg.textContent = MSG[lang].fail; });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
+    }).then(function (res) {
+      var s = String(res.j.success);
+      if (res.ok && s === 'true') { msg.className = 'form-msg ok'; msg.textContent = MSG[lang].ok; form.reset(); return; }
+      if (/activat/i.test(res.j.message || '')) { showFallback('activate', d); return; }
+      throw new Error(res.j.message || 'error');
+    }).catch(function () { showFallback('fail', d); })
+      .then(function () { clearTimeout(timer); btn.disabled = false; });
   });
   document.getElementById('wa').addEventListener('click', function () {
     var d = data();
