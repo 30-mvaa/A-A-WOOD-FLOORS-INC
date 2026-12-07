@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <link rel="icon" href="/assets/beaver.webp" type="image/webp">
-  <link rel="apple-touch-icon" href="/assets/beaver.webp">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#e11d2e">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/beaver.webp">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0b0b0c">
 
   <!-- Primary Technical SEO -->
   <title>A&amp;A Wood Flooring, Inc. | Hardwood Flooring &amp; Floor Installation in NY, NJ &amp; CT</title>
@@ -37,7 +37,10 @@
   <meta name="twitter:description" content="Over a decade of artisan craftsmanship. Custom herringbone, dustless sanding, and luxury vinyl plank. Free in-home estimates.">
   <meta name="twitter:image" content="https://aawoodfloorsinc.com/assets/project-herringbone.jpg">
 
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css?v=20261207">
 
   <!-- Schema.org JSON-LD Structured Data (Strictly Validated, Honest & Penalty-Free) -->
   <script type="application/ld+json">
@@ -154,791 +157,545 @@
   </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-t"></span></div>
 
-  <!-- Accessible Skip Navigation Link -->
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <style>
-    nav .w {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 70px;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      margin-right: auto;
-    }
-    .logo img {
-      height: 48px;
-      width: auto;
-      display: block;
-    }
-  </style>
-  <!-- Top Announcement Bar -->
-  <div class="top">
-    <span>🚀 Now booking spring installations across NY • NJ • CT.</span>
-    <a href="#contact">Get your free quote →</a>
+
+
+<!-- ================= HEADER ================= -->
+<header class="hdr8" id="top">
+  <div class="wrap hdr8-in">
+    <a class="brand8" href="#top" aria-label="A&amp;A Wood Flooring home"><span class="b-ic"><img src="assets/logo.png" alt="" width="26" height="26"></span><span>A&amp;A WOOD FLOORING</span></a>
+    <nav class="nav4 nav8" aria-label="Main">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#transform" data-i18n="nav.transform">Before &amp; After</a>
+      <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+      <a href="#estimator" data-i18n="nav.estimator">Estimator</a>
+      <a href="#contact" data-i18n="nav.contact">Contact Us</a>
+    </nav>
+    <div class="hdr8-r">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <a class="dark-pill hide-sm" href="#contact" data-i18n="nav.cta">Free Quote</a>
+      <button class="menu-btn" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="mb-lines"><i></i><i></i></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Full-screen menu -->
+<div class="overlay" id="nav" aria-label="Menu">
+  <div class="ov-in wrap">
+    <nav class="ov-links">
+      <a href="#top"><em>01</em><span data-i18n="nav.home">Home</span></a>
+      <a href="#services"><em>02</em><span data-i18n="nav.services">Services</span></a>
+      <a href="#gallery"><em>03</em><span data-i18n="nav.gallery">Gallery</span></a>
+      <a href="#transform"><em>04</em><span data-i18n="nav.transform">Before &amp; After</span></a>
+      <a href="#projects"><em>05</em><span data-i18n="nav.projects">Projects</span></a>
+      <a href="#viz"><em>06</em><span data-i18n="nav.viz">3D Visualizer</span></a>
+      <a href="#benefits"><em>07</em><span data-i18n="nav.why">Why A&amp;A</span></a>
+      <a href="#estimator"><em>08</em><span data-i18n="nav.estimator">Estimator</span></a>
+      <a href="#testimonials"><em>09</em><span data-i18n="nav.reviews">Reviews</span></a>
+      <a href="#about"><em>10</em><span data-i18n="nav.about">About</span></a>
+      <a href="#faq"><em>11</em><span data-i18n="nav.faq">FAQ</span></a>
+      <a href="locations/index.html"><em>12</em><span data-i18n="nav.locations">Locations</span></a>
+      <a href="#contact"><em>13</em><span data-i18n="nav.contact">Contact Us</span></a>
+    </nav>
+    <div class="ov-side">
+      <img src="assets/mascot.webp" alt="" aria-hidden="true">
+      <a href="tel:+19179304105">(917) 930-4105</a>
+      <a href="tel:+19178611492">(917) 861-1492</a>
+      <a href="mailto:aawoodflooring22@gmail.com">aawoodflooring22@gmail.com</a>
+      <span data-i18n="ct.v4">Mon–Sat: 7:00 AM – 6:00 PM</span>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ================= HERO (cinematic, mascot hovering center) ================= -->
+<section class="hero8" id="hero">
+  <div class="h8-bg"><img src="assets/imagenes/Unknown.jpg" alt="" fetchpriority="high"></div>
+  <div class="h8-shade"></div>
+  <div class="h8-dust" id="h8-dust" aria-hidden="true"></div>
+  <div class="h8-mascot" id="h8-mascot">
+    <img src="assets/mascot.webp" alt="A&amp;A Wood Flooring mascot carrying hardwood planks" width="725" height="760">
+    <span class="h8-shadow"></span>
   </div>
 
-  <!-- Navigation Bar -->
-  <nav aria-label="Main Navigation">
-    <div class="w">
-      <a class="logo" href="/" aria-label="A&amp;A Wood Flooring Homepage">
-        <img src="assets/logo.png?v=2" alt="A&amp;A Wood Floors, Inc">
-      </a>
-      
-      <ul id="mobile-nav-menu">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#benefits">Benefits</a></li>
-        <li><a href="#how">How It Works</a></li>
-        <li><a href="#credentials">Credentials</a></li>
-        <li><a href="/locations/">Locations</a></li>
-        <li><a href="#estimator">Estimator</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#testimonials">Testimonials</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <!-- Language Switcher: English (Active) / Spanish -->
-        <div class="lang-switch" role="group" aria-label="Language selection">
-          <a href="/" class="active" aria-label="English language selected" style="padding:4px 10px;border-radius:16px;background:var(--red);color:#fff;font-size:12px;font-weight:700;">EN</a>
-          <a href="/es/" aria-label="Switch to Spanish version" style="padding:4px 10px;border-radius:16px;color:var(--mut);font-size:12px;font-weight:700;">ES</a>
-        </div>
-
-        <a class="btn" href="#contact">Free Quote</a>
-
-        <!-- Mobile Hamburger Toggle -->
-        <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-menu">
-          <span></span><span></span><span></span>
-        </button>
+  <div class="wrap h8-grid">
+    <div class="h8-copy">
+      <span class="badge8"><i></i><span data-i18n="top.msg">Now booking spring installations across NY • NJ • CT.</span></span>
+      <h1><span class="grad" data-i18n="h8.t1">Quality &amp; Design</span><br><span data-i18n="h8.t2">Built to Last</span></h1>
+      <p data-i18n="h8.lead">A&amp;A Wood Flooring, Inc. offers residential and commercial flooring services with precision and dedication. From a simple repair to a complete installation, we are licensed and insured for any project. Call (917) 930-4105 and request your free estimate.</p>
+      <div class="h8-cta">
+        <a class="glow-btn" href="#contact" data-i18n="hero.cta1">Request a Free Estimate</a>
+        <a class="text-btn" href="#services" data-i18n="h8.services">Our Flooring Services</a>
       </div>
     </div>
-  </nav>
-
-  <!-- Mobile Backdrop Overlay -->
-  <div id="nav-backdrop" class="nav-backdrop"></div>
-
-  <!-- Main Content Landmark -->
-  <main id="main-content">
-
-    <!-- Hero Section -->
-    <header class="hero" id="home">
-      <div class="w">
-        <div>
-          <div class="tag">QUALITY • DESIGN • DURABILITY</div>
-          <h1>A&amp;A <span>Wood Flooring Inc.</span></h1>
-          <p>A&amp;A Wood Flooring, Inc. offers residential and commercial flooring services in Eastern New York and nearby areas, with precision and dedication. From a simple repair to a complete installation, we are licensed and insured for any project. Your satisfaction is our goal: we fulfill your specifications and expectations, always. Call us at (917) 930-4105 and request your free estimate.</p>
-          
-          <div class="cta">
-            <a class="btn" href="#contact">Request a Free Estimate</a>
-            <a class="btn o" href="#services">Our Flooring Services</a>
-            <a class="btn o" href="tel:+19179304105">Call (917) 930-4105</a>
-          </div>
-          
-          <div class="lang">
-            Hardwood floors, Remodeling, HEPA dustless sanding, custom stains, and waterproof vinyl across <b>New York, New Jersey and Connecticut</b>.
-          </div>
-        </div>
-        
-        <img alt="A&amp;A Wood Flooring craftsman beaver mascot holding hardwood log" src="assets/beaver.webp?v=2" width="440" height="440" fetchpriority="high">
-      </div>
-    </header>
-
-    <!-- Verified Licensing & Insurance Banner -->
-    <section class="py-28" aria-label="Licensing and Credentials Summary">
-      <div class="w">
-        <div class="cert">
-          <div>
-            <div class="tag">LICENSED &amp; FULLY INSURED CONTRACTOR</div>
-            <h2 style="margin:6px 0;font-size:28px">Residential &amp; Commercial Flooring You Can Trust</h2>
-            <p>Over 1,000 floors completed across the Tri-State area with comprehensive liability protection and workers' compensation on every project.</p>
-          </div>
-          <div class="cta" style="margin:0">
-            <a class="btn" href="#contact">Request an Estimate</a>
-            <a class="btn o" style="color:#fff;border-color:rgba(255,255,255,0.4)" href="/locations/">View Service Areas</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services Grid -->
-    <section id="services">
-      <div class="w">
-        <div class="h">
-          <div class="tag">OUR CORE EXPERTISE</div>
-          <h2>Comprehensive flooring services for homes &amp; businesses</h2>
-          <p>Engineered for high durability and architectural beauty in condos, suburban homes, brownstones, and commercial spaces.</p>
-        </div>
-
-        <div class="grid">
-          <article class="card">
-            <span class="new">POPULAR</span>
-            <i>🪵</i>
-            <h3>Hardwood Flooring</h3>
-            <p>Premium solid, engineered, and pre-finished wood in select White Oak, Red Oak, American Walnut, Hard Maple, and Hickory.</p>
-            <a class="more" href="#contact">Request Hardwood Quote →</a>
-          </article>
-
-          <article class="card">
-            <span class="new">SPECIALTY</span>
-            <i>🔶</i>
-            <h3>Herringbone &amp; Custom Patterns</h3>
-            <p>French herringbone, chevron geometry, basketweave, and custom perimeter borders with contrasting wood and brass inlays.</p>
-            <a class="more" href="#contact">Explore Custom Patterns →</a>
-          </article>
-
-          <article class="card">
-            <span class="new">HEPA DUSTLESS</span>
-            <i>✨</i>
-            <h3>Floor Sanding &amp; Refinishing</h3>
-            <p>99.97% HEPA dustless containment sanding. We remove deep gouges, pet stains, and sun discoloration without filling your home with airborne dust.</p>
-            <a class="more" href="#contact">Book Dustless Sanding →</a>
-          </article>
-
-          <article class="card">
-            <i>💧</i>
-            <h3>Luxury Vinyl Plank (LVP)</h3>
-            <p>100% waterproof rigid core SPC &amp; WPC flooring with commercial 20mil+ ceramic bead wear layers and integrated acoustic underlayments.</p>
-            <a class="more" href="#contact">Inquire About LVP →</a>
-          </article>
-
-          <article class="card">
-            <i>🔧</i>
-            <h3>Hardwood Floor Repairs</h3>
-            <p>Board weaving for water-damaged sections, subfloor laser leveling, squeak elimination, and seamless board replacement matched to existing patina.</p>
-            <a class="more" href="#contact">Schedule Floor Repair →</a>
-          </article>
-
-          <article class="card">
-            <i>🧽</i>
-            <h3>Screen, Buff &amp; Recoat</h3>
-            <p>Revitalize dull floors and restore protective polyurethane coatings without aggressive sanding down to bare wood.</p>
-            <a class="more" href="#contact">Learn About Buffing →</a>
-          </article>
-
-          <article class="card">
-            <i>🎨</i>
-            <h3>Custom On-Floor Staining</h3>
-            <p>Direct on-floor color sampling in your natural interior lighting: Nordic Natural, Weathered Oak, Provincial, Jacobean, and Rich Ebony.</p>
-            <a class="more" href="#contact">View Color Options →</a>
-          </article>
-
-          <article class="card">
-            <i>🪜</i>
-            <h3>Staircases, Trim &amp; Moldings</h3>
-            <p>Matching hardwood stair treads, risers, flush bullnose transitions, shoe molding, baseboards, and sound-dampening acoustic headers.</p>
-            <a class="more" href="#contact">Request Staircase Quote →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contractor Callout Banner -->
-    <section class="bg-surf">
-      <div class="w text-center">
-        <div class="tag">TRI-STATE COVERAGE</div>
-        <h2 style="font-size:clamp(26px,4vw,38px);margin:8px 0">Specialized flooring contractor for every project scale</h2>
-        <p class="section-lead">From single-room restorations in Manhattan brownstones to full estate floor installations in Fairfield County and suburban New Jersey, A&amp;A Wood Flooring, Inc. delivers meticulous artisan precision with low-VOC finishes.</p>
-        <div class="cta" style="justify-content:center">
-          <a class="btn" href="#contact">Contact Our Estimator</a>
-          <a class="btn o" href="/locations/">Explore Our Service Locations</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Pricing Bar -->
-    <section class="py-28">
-      <div class="w">
-        <div class="cert" style="background:var(--surf);color:var(--tx);border-color:var(--line)">
-          <div>
-            <h2 style="margin:0 0 6px;font-size:24px">Questions about pricing or square footage?</h2>
-            <p style="color:var(--mut);margin:0">Call or text us and an experienced estimator will help you choose the best flooring solution for your budget.</p>
-          </div>
-          <a class="btn" href="tel:+19179304105">Call or Text (917) 930-4105</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Benefits Section -->
-    <section id="benefits">
-      <div class="w">
-        <div class="h">
-          <div class="tag">BENEFITS OF A&amp;A</div>
-          <h2>Engineered excellence from subfloor to finish</h2>
-          <p>Far more than a beautifully installed floor: total peace of mind backed by certified flooring specialists.</p>
-        </div>
-        <div class="grid">
-          <div class="card">
-            <i>🛠️</i>
-            <h3>Professional Workmanship</h3>
-            <p>Over a decade of artisan experience. Every cut, joint, and transition is executed with pride and tight tolerances.</p>
-          </div>
-          <div class="card">
-            <i>📐</i>
-            <h3>Attention to Detail</h3>
-            <p>Laser-guided subfloor leveling, exact expansion gaps, and micro-sanding with zero swirl marks.</p>
-          </div>
-          <div class="card">
-            <i>💵</i>
-            <h3>Personalized Solutions</h3>
-            <p>Tailored options for every budget, from exotic imported hardwoods to high-durability luxury vinyl.</p>
-          </div>
-          <div class="card">
-            <i>✅</i>
-            <h3>Satisfaction Guaranteed</h3>
-            <p>We personally walk every square foot with you before concluding any project to ensure 100% satisfaction.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- How It Works (3 Steps) -->
-    <section id="how" class="bg-surf">
-      <div class="w">
-        <div class="h">
-          <div class="tag">THE WORKFLOW</div>
-          <h2>From consultation to finished floor in 3 clear steps</h2>
-        </div>
-        <div class="grid steps">
-          <div class="card">
-            <h3>1. In-Home Inspection &amp; Moisture Testing</h3>
-            <p>We visit your site with physical wood samples, stain swatches, and electronic subfloor moisture meters. Our comprehensive quote is 100% free.</p>
-          </div>
-          <div class="card">
-            <h3>2. Acclimation &amp; Laser Leveling</h3>
-            <p>Boards acclimate to your interior climate while subfloors are laser-leveled and secured with acoustic underlayment for a silent, stable floor.</p>
-          </div>
-          <div class="card">
-            <h3>3. Artisan Joinery &amp; HEPA Finish</h3>
-            <p>Master crews execute every joint with tight tolerances, vacuuming continuously with HEPA units and sealing with commercial low-VOC Bona coatings.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- The A&A Satisfaction Walkthrough -->
-    <section id="challenge">
-      <div class="w">
-        <div class="h">
-          <div class="tag">OUR PROMISE</div>
-          <h2>Walk every square foot with our master crew</h2>
-          <p>We do not conclude any project until you have personally inspected every transition, perimeter edge, and finish coat with our project lead.</p>
-        </div>
-        <div class="grid">
-          <div class="card"><i>🔍</i><h3>Inspect Every Detail</h3><p>Examine grain alignment, transitions, shoe moldings, and joint consistency across all rooms.</p></div>
-          <div class="card"><i>📏</i><h3>Verify Against Specs</h3><p>Confirm the final floor meets the exact species grade, stain tone, and sheen level agreed upon.</p></div>
-          <div class="card"><i>🤝</i><h3>Final Sign-Off</h3><p>Payment is finalized only when you are completely satisfied with the craftsmanship and clean site.</p></div>
-        </div>
-        <div class="cta" style="justify-content:center;margin-top:28px">
-          <a class="btn" href="#contact">Schedule Your Free On-Site Consultation</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Credentials & Safety -->
-    <section id="credentials" class="bg-surf">
-      <div class="w">
-        <div class="h">
-          <div class="tag">CREDENTIALS &amp; SAFETY</div>
-          <h2>Licensed, insured &amp; protected on every job</h2>
-          <p>Complete residential and commercial licensing and liability coverage across New York, New Jersey, and Connecticut.</p>
-        </div>
-        <div class="grid">
-          <div class="card">
-            <i>📜</i>
-            <h3>Full Licensing &amp; Insurance</h3>
-            <p>Residential and commercial licensing with full liability and workers' compensation coverage in NY, NJ &amp; CT.</p>
-          </div>
-          <div class="card">
-            <i>🪵</i>
-            <h3>Wood Species Consultation</h3>
-            <p>In-home consultations and tactile sampling so you choose the right wood grade, grain, and finish with confidence.</p>
-          </div>
-          <div class="card">
-            <i>🌿</i>
-            <h3>Dust-Controlled &amp; Low-VOC</h3>
-            <p>HEPA dustless sanding units and eco-friendly, non-toxic, low-VOC protective coatings for a safe indoor environment.</p>
-          </div>
-          <div class="card">
-            <i>👷</i>
-            <h3>Dedicated Artisan Crews</h3>
-            <p>Polite, certified, background-checked craftsmen who treat your property with the utmost respect.</p>
-          </div>
-        </div>
-        <div class="cta" style="justify-content:center;margin-top:28px">
-          <a class="btn" href="#contact">Request Credentials &amp; Quote</a>
-          <a class="btn o" href="tel:+19179304105">Call (917) 930-4105</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Cost Estimator -->
-    <section id="estimator">
-      <div class="w">
-        <div class="h">
-          <div class="tag">PRELIMINARY ESTIMATE CALCULATOR</div>
-          <h2>Estimate your flooring investment in seconds</h2>
-          <p>Real-time projection based on current Tri-State material grades and skilled labor rates.</p>
-        </div>
-        
-        <div class="est">
-          <div>
-            <table class="hd">
-              <tr><td>Property</td><td>Residential / Commercial / Co-op</td></tr>
-              <tr><td>Service</td><td>Select below</td></tr>
-              <tr><td>Inspection</td><td>Free on-site laser precision estimate</td></tr>
-              <tr><td>Includes</td><td>Labor, tools &amp; HEPA dust containment</td></tr>
-            </table>
-
-            <label for="svc">Select Flooring Service</label>
-            <select id="svc">
-              <option value="4,7">Sanding &amp; Refinishing ($4 – $7 / sq ft)</option>
-              <option value="8,14">Hardwood Flooring Installation ($8 – $14 / sq ft)</option>
-              <option value="5,9">Luxury Vinyl Plank (LVP) ($5 – $9 / sq ft)</option>
-              <option value="12,20">Herringbone &amp; Custom Patterns ($12 – $20 / sq ft)</option>
-              <option value="6,10">Precision Floor Repair ($6 – $10 / sq ft)</option>
-            </select>
-
-            <label for="rng">Square Footage: <b id="sf">850</b> sq ft</label>
-            <input type="range" id="rng" min="100" max="4000" step="50" value="850" aria-label="Square footage selector slider">
-            
-            <div class="sqft-row">
-              <input type="number" id="sf-num" class="sqft-num-input" min="50" max="10000" step="50" value="850" aria-label="Square footage number input">
-              <span style="color:var(--mut);font-weight:600">Enter custom sq ft</span>
-            </div>
-
-            <div class="chips">
-              <button type="button" data-v="200">Single Room (200 sq ft)</button>
-              <button type="button" data-v="1200">Average Home (1,200 sq ft)</button>
-              <button type="button" data-v="3500">Full Estate (3,500 sq ft)</button>
-            </div>
-          </div>
-
-          <div class="res">
-            <small>ESTIMATED TOTAL INVESTMENT</small>
-            <div id="out">$3,400 – $5,950</div>
-            <p>Includes standard preparation, installation/finishing labor, and protective HEPA dust control.</p>
-            <a class="btn" id="btn-lock-est" href="#contact">Lock In This Free Estimate</a>
-            
-            <span class="est-disclaimer">
-              * Important notice: Calculated prices are preliminary estimates based on standard sq ft ranges, not guaranteed final quotations. Exact quotation is confirmed during your complimentary on-site moisture and subfloor inspection.
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Portfolio Gallery -->
-    <section id="projects" class="bg-surf">
-      <div class="w">
-        <div class="h">
-          <div class="tag">REAL WORK ARCHIVE</div>
-          <h2>Our work. Your inspiration.</h2>
-          <p>Real residential estates, historical brownstones, and geometric herringbone joinery across New York, New Jersey, and Connecticut.</p>
-        </div>
-
-        <!-- Filter Chips -->
-        <div class="chips" id="flt" role="toolbar" aria-label="Project portfolio filter">
-          <button class="on" data-f="">All Projects</button>
-          <button data-f="HERRINGBONE">Herringbone</button>
-          <button data-f="HARDWOOD">Hardwood</button>
-          <button data-f="SANDING">Dustless Sanding</button>
-          <button data-f="LVP">Vinyl Plank</button>
-          <button data-f="REPAIRS">Repairs</button>
-        </div>
-
-        <!-- Project Cards Grid with Local Images -->
-        <div class="grid" id="pj">
-          <div class="card" data-c="HERRINGBONE">
-            <div class="card-img-wrap">
-              <img class="card-img" src="/assets/project-herringbone.jpg" alt="Custom Herringbone floor in Westchester living space" loading="lazy" width="600" height="375">
-            </div>
-            <small class="tg">HERRINGBONE &amp; CUSTOM</small>
-            <h3>Custom Herringbone Luxury Living Space</h3>
-            <p>Westchester County, NY · Select White Oak with precision walnut perimeter border inlays.</p>
-          </div>
-
-          <div class="card" data-c="SANDING">
-            <div class="card-img-wrap">
-              <img class="card-img" src="/assets/project-sanding.jpg" alt="Historic Brownstone dustless sanding and dark walnut refinish" loading="lazy" width="600" height="375">
-            </div>
-            <small class="tg">SANDING &amp; REFINISHING</small>
-            <h3>Historic Brownstone Sanding &amp; Dark Walnut Refinish</h3>
-            <p>Brooklyn Heights, NY · Century-old Red Oak restored with HEPA dustless equipment.</p>
-          </div>
-
-          <div class="card" data-c="HARDWOOD">
-            <div class="card-img-wrap">
-              <img class="card-img" src="/assets/project-hardwood.jpg" alt="Wide plank white oak hardwood flooring in Greenwich CT" loading="lazy" width="600" height="375">
-            </div>
-            <small class="tg">HARDWOOD FLOORING</small>
-            <h3>Modern Minimalist Wide-Plank White Oak</h3>
-            <p>Greenwich, CT · 7-Inch European White Oak planks with ultra-matte commercial finish.</p>
-          </div>
-
-          <div class="card" data-c="LVP">
-            <div class="card-img-wrap">
-              <img class="card-img" src="/assets/project-lvp.jpg" alt="High-traffic open concept luxury vinyl plank in Hoboken NJ" loading="lazy" width="600" height="375">
-            </div>
-            <small class="tg">LUXURY VINYL PLANK</small>
-            <h3>High-Traffic Open Concept LVP</h3>
-            <p>Hoboken, NJ · 100% waterproof rigid core vinyl with high acoustic rating underlayment.</p>
-          </div>
-
-          <div class="card" data-c="REPAIRS">
-            <div class="card-img-wrap">
-              <img class="card-img" src="/assets/project-repairs.jpg" alt="Water damage board weaving and precision floor repairs" loading="lazy" width="600" height="375">
-            </div>
-            <small class="tg">PRECISION REPAIRS</small>
-            <h3>Seamless Water Damage Board Weaving</h3>
-            <p>Stamford, CT · Heart Pine and Red Oak replacement woven with invisible joints.</p>
-          </div>
-
-          <div class="card" data-c="HARDWOOD">
-            <div class="card-img-wrap">
-              <img class="card-img" src="/assets/project-scandinavian.jpg" alt="Nordic Scandinavian natural oak engineered flooring" loading="lazy" width="600" height="375">
-            </div>
-            <small class="tg">HARDWOOD FLOORING</small>
-            <h3>Nordic Scandinavian Natural Oak</h3>
-            <p>Manhattan, NY · Wire-brushed engineered White Oak with neutral matte sealer.</p>
-          </div>
-
-          <div class="card" data-c="HERRINGBONE">
-            <div class="card-img-wrap">
-              <img class="card-img" src="/assets/project-luxury.jpg" alt="Double herringbone with border inlay in luxury foyer" loading="lazy" width="600" height="375">
-            </div>
-            <small class="tg">HERRINGBONE &amp; CUSTOM</small>
-            <h3>Grand Entrance Double Herringbone</h3>
-            <p>Short Hills, NJ · Rift &amp; Quartered White Oak with brass transitional headers.</p>
-          </div>
-
-          <div class="card" data-c="SANDING">
-            <div class="card-img-wrap">
-              <img class="card-img" src="/assets/project-refinish.jpg" alt="Dustless sanding, screen and gloss polyurethane" loading="lazy" width="600" height="375">
-            </div>
-            <small class="tg">SANDING &amp; REFINISHING</small>
-            <h3>Dustless Sanding, Screen &amp; Gloss Finish</h3>
-            <p>Queens, NY · American Hard Maple buffed and sealed with high-traffic urethane.</p>
-          </div>
-
-          <div class="card" data-c="LVP">
-            <div class="card-img-wrap">
-              <img class="card-img" src="/assets/project-staining.jpg" alt="Waterproof luxury vinyl in modern kitchen" loading="lazy" width="600" height="375">
-            </div>
-            <small class="tg">LUXURY VINYL PLANK</small>
-            <h3>Waterproof Vinyl in Kitchen &amp; Dining</h3>
-            <p>Fairfield, CT · Coastal Driftwood finish immune to spills, pets, and moisture.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Verified Service Locations Overview -->
-    <section>
-      <div class="w">
-        <div class="h">
-          <div class="tag">REGIONAL COVERAGE</div>
-          <h2>Our verified service areas across NY, NJ &amp; CT</h2>
-          <p>We provide complimentary on-site travel, bringing real wood samples and diagnostic tools directly to your doorstep.</p>
-        </div>
-
-        <div class="grid">
-          <div class="region-box">
-            <div class="tag">NEW YORK STATE</div>
-            <h3 style="margin:8px 0"><a href="/locations/new-york/">New York Service Area →</a></h3>
-            <p>Serving Manhattan &amp; brownstones, Brooklyn, Queens, Bronx, Staten Island, Westchester County, and Long Island.</p>
-            <div class="county-tags">
-              <span class="county-tag">Manhattan</span>
-              <span class="county-tag">Brooklyn</span>
-              <span class="county-tag">Queens</span>
-              <span class="county-tag">Westchester</span>
-              <span class="county-tag">Long Island</span>
-            </div>
-          </div>
-
-          <div class="region-box">
-            <div class="tag">NEW JERSEY</div>
-            <h3 style="margin:8px 0"><a href="/locations/new-jersey/">New Jersey Service Area →</a></h3>
-            <p>Serving Hoboken, Jersey City, Newark, Bergen County, Hudson, Essex, Union, Passaic, and Morris County.</p>
-            <div class="county-tags">
-              <span class="county-tag">Hoboken</span>
-              <span class="county-tag">Jersey City</span>
-              <span class="county-tag">Bergen</span>
-              <span class="county-tag">Essex</span>
-              <span class="county-tag">Hudson</span>
-            </div>
-          </div>
-
-          <div class="region-box">
-            <div class="tag">CONNECTICUT</div>
-            <h3 style="margin:8px 0"><a href="/locations/connecticut/">Connecticut Service Area →</a></h3>
-            <p>Based in Meriden, CT. Serving Fairfield County (Greenwich, Stamford, Westport, Darien), New Haven, and Hartford County.</p>
-            <div class="county-tags">
-              <span class="county-tag">Meriden (HQ)</span>
-              <span class="county-tag">Greenwich</span>
-              <span class="county-tag">Stamford</span>
-              <span class="county-tag">New Haven</span>
-              <span class="county-tag">Fairfield</span>
-            </div>
-          </div>
-        </div>
-        
-        <div class="text-center" style="margin-top:24px">
-          <a class="btn o" href="/locations/">Explore Detailed Coverage &amp; Regional Guidelines →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Verified Testimonials Section -->
-    <section id="testimonials" class="bg-surf">
-      <div class="w">
-        <div class="h">
-          <div class="tag">VERIFIED TESTIMONIALS</div>
-          <h2>Trusted by homeowners across the Tri-State</h2>
-          <p>5.0 / 5.0 rating from verified clients across New York, New Jersey, and Connecticut.</p>
-        </div>
-
-        <div class="grid">
-          <div class="card">
-            <p>“A&amp;A transformed our 30-year-old oak floors into something out of an architectural magazine. The dustless sanding was remarkably clean, and they tested 4 stain samples right on the floor. Truly master craftsmanship.”</p>
-            <h3>David R. · Westchester, NY</h3>
-            <small class="tg">SANDING &amp; STAINING · OCTOBER 2025</small>
-          </div>
-          <div class="card">
-            <p>“Other contractors were intimidated by the intricate cuts, but A&amp;A executed our herringbone with surgical precision. The lines are razor sharp and the borders seamless. Highly recommend!”</p>
-            <h3>Elena M. · Stamford, CT</h3>
-            <small class="tg">HERRINGBONE · NOVEMBER 2025</small>
-          </div>
-          <div class="card">
-            <p>“Installed luxury vinyl plank throughout our 2-bedroom condo and staircase. On time every morning and finished ahead of schedule. Zero scratches with our two golden retrievers.”</p>
-            <h3>Michael T. · Hoboken, NJ</h3>
-            <small class="tg">LUXURY VINYL PLANK · JANUARY 2026</small>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Company Heritage & Credentials -->
-    <section id="about">
-      <div class="w">
-        <div class="h">
-          <div class="tag">ABOUT A&amp;A WOOD FLOORING</div>
-          <h2>Over a decade of master artisan craftsmanship</h2>
-          <p>Founded on principles of uncompromised wood selection, precision joinery, and clean execution, A&amp;A Wood Flooring, Inc. serves discerning property owners throughout the Tri-State area.</p>
-        </div>
-
-        <blockquote>“Customer satisfaction is our goal! We guarantee that our flooring services will be fulfilled to your exact specifications and expectations every single time.”</blockquote>
-
-        <div class="grid" style="margin-top:28px">
-          <div class="card"><b class="big">10+</b><p>Years of industry experience</p></div>
-          <div class="card"><b class="big">1,500+</b><p>Wood floors completed</p></div>
-          <div class="card"><b class="big">100%</b><p>Licensed &amp; fully insured</p></div>
-          <div class="card"><b class="big">5.0★</b><p>Certified customer reviews</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Frequently Asked Questions (FAQ) with Schema.org Match -->
-    <section id="faq" class="bg-surf">
-      <div class="w">
-        <div class="h text-center">
-          <div class="tag">FREQUENTLY ASKED QUESTIONS</div>
-          <h2>Everything you need to know about your flooring project</h2>
-          <p class="section-lead">Clear, honest answers to help you plan your hardwood installation, dustless sanding, or vinyl flooring investment.</p>
-        </div>
-
-        <div class="faq-wrap">
-          <div class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span>What is HEPA dustless floor sanding and how does it protect my home?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Dustless sanding utilizes two-stage industrial vacuum units equipped with certified 99.97% HEPA filters connected directly to the sanding equipment. This captures airborne wood dust at the point of contact, keeping your air clean, protecting furniture, and preventing duct contamination.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span>How long do hardwood boards need to acclimate before installation?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Solid hardwood generally requires 5 to 7 days to acclimate to your interior temperature and relative humidity. Engineered flooring typically acclimates in 48 to 72 hours. We always measure subfloor and wood moisture levels with calibrated pin meters prior to beginning installation.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span>Are your floor finishes pet-friendly and low in VOCs?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Yes. We use premium commercial-grade waterborne finishes (such as Bona Traffic HD) that are GREENGUARD Gold certified for low chemical emissions. They cure rapidly, emit virtually zero odor, and provide outstanding resistance to pet claws and daily wear.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span>Do you provide Certificates of Insurance (COI) for NYC co-ops and condos?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Yes. We carry full commercial liability and workers' compensation insurance. We routinely generate building-specific Certificates of Insurance naming your property management and building board as additional insured.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span>How does the free in-home estimate process work?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                An experienced estimator visits your home with actual wood species samples, stain color swatches, and moisture diagnostic tools. We measure your spaces with laser precision, evaluate the subfloor, and provide a clear written estimate with no hidden fees.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact & Lead Form Section -->
-    <section id="contact">
-      <div class="w">
-        <div class="h">
-          <div class="tag">FREE ESTIMATE &amp; CONSULTATION</div>
-          <h2>Let’s bring your flooring project to life</h2>
-          <p>Talk directly with our estimators. We arrive with physical wood samples, stain swatches, and subfloor diagnostic tools.</p>
-        </div>
-
-        <div class="grid" style="margin-bottom:28px">
-          <div class="card">
-            <small class="tg">DIRECT PHONE LINES</small>
-            <h3>
-              <a href="tel:+19179304105">(917) 930-4105</a><br>
-              <a href="tel:+19178611492">(917) 861-1492</a>
-            </h3>
-            <p>Call or text anytime Mon–Sat</p>
-          </div>
-
-          <div class="card">
-            <small class="tg">EMAIL INQUIRIES</small>
-            <h3 style="word-break:break-all"><a href="mailto:aawoodflooring22@gmail.com">aawoodflooring22@gmail.com</a></h3>
-            <p>Send blueprints, drawings, or photos</p>
-          </div>
-
-          <div class="card">
-            <small class="tg">SERVICE REGIONS</small>
-            <h3>NY • NJ • CT</h3>
-            <p>Based in Meriden, CT · Tri-State coverage</p>
-          </div>
-
-          <div class="card">
-            <small class="tg">HOURS OF OPERATION</small>
-            <h3>Mon–Sat: 7:00 AM – 6:00 PM</h3>
-            <p>Emergency appointments available</p>
-          </div>
-        </div>
-
-        <!-- Production-Ready Contact Form -->
-        <form id="f" class="frm">
-          <div class="form-header">
-            <h3>Request Your Free On-Site Estimate</h3>
-            <p>Complete this form or send a message directly on WhatsApp for an immediate response.</p>
-          </div>
-
-          <!-- Dynamic AJAX Confirmation Banner -->
-          <div id="form-feedback" class="form-alert" role="alert" aria-live="polite"></div>
-
-          <!-- Honeypot Anti-Spam Field (Hidden from humans) -->
-          <input type="text" id="hp_field" name="hp_field" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-          <select id="pt" name="property_type" aria-label="Property type">
-            <option value="Residential Home">Residential Home / Single Family</option>
-            <option value="Condo / Co-op">Apartment / Condo / Co-op</option>
-            <option value="Commercial Space">Commercial / Retail Space</option>
-            <option value="Historic Brownstone">Historic Brownstone / Renovation</option>
-          </select>
-
-          <select id="cs" name="service" aria-label="Flooring service required">
-            <option value="Sanding &amp; Refinishing">Sanding &amp; Refinishing (Dustless HEPA)</option>
-            <option value="Hardwood Flooring Installation">Hardwood Flooring Installation</option>
-            <option value="Luxury Vinyl Plank (LVP)">Luxury Vinyl Plank (100% Waterproof)</option>
-            <option value="Herringbone &amp; Custom Patterns">Herringbone &amp; Custom Inlay Patterns</option>
-            <option value="Precision Floor Repair">Precision Floor Repair &amp; Board Weaving</option>
-            <option value="Staircases &amp; Moldings">Staircases, Moldings &amp; Trims</option>
-          </select>
-
-          <input id="nm" name="name" placeholder="Full name *" required aria-label="Full name" aria-required="true">
-          <input id="ph" name="phone" type="tel" placeholder="Phone number *" required aria-label="Phone number" aria-required="true">
-          <input id="em" name="email" type="email" placeholder="Email address (optional)" aria-label="Email address">
-          <input id="lc" name="location" placeholder="Project location * (City / ZIP code)" required aria-label="Project location" aria-required="true">
-          <input id="ar" name="area" placeholder="Approx. area (sq ft)" aria-label="Approximate square footage">
-          
-          <textarea id="nt" name="notes" placeholder="Tell us about your project (wood species, timeline, specific rooms)..." style="grid-column:1/-1" rows="3" aria-label="Project notes"></textarea>
-
-          <div class="form-actions">
-            <button type="submit" class="btn" id="btn-submit">Request Free Estimate ✉️</button>
-            <button type="button" class="btn btn-whatsapp" id="btn-whatsapp">Send via WhatsApp 💬</button>
-          </div>
-
-          <p class="privacy-notice">
-            🔒 We respect your privacy. Your information is strictly used to provide your requested flooring estimate and is never shared with third parties.
-          </p>
-        </form>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Sticky Floating Action Buttons -->
-  <aside class="sticky-cta" aria-label="Quick contact actions">
-    <a href="https://wa.me/19179304105" target="_blank" rel="noopener noreferrer" class="sticky-btn whatsapp" aria-label="Chat with an estimator on WhatsApp">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-      <span>WhatsApp</span>
-    </a>
-
-    <a href="tel:+19179304105" class="sticky-btn call" aria-label="Call (917) 930-4105">
-      <div class="pulse-dot"></div>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-      <span>(917) 930-4105</span>
-    </a>
-  </aside>
-
-  <!-- Footer Landmark -->
-  <footer>
-    <div class="w">
+    <div class="h8-tiles">
+      <div class="g-tile"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>10+</b><span data-i18n="h8.s1">Years of experience</span></div>
+      <div class="g-tile"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18M9 7v5M15 12v5M6 17v4"/></svg><b>1,500+</b><span data-i18n="h8.s2">Floors completed</span></div>
+      <div class="g-tile"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><b>100%</b><span data-i18n="h8.s3">Licensed &amp; insured</span></div>
+      <div class="g-tile"><svg viewBox="0 0 24 24"><path d="M5 13a7 7 0 0 1 14 0"/><path d="M3 17h18M7 13l-1-3M17 13l1-3M12 6V4"/></svg><b>HEPA</b><span data-i18n="h8.s4">Dustless sanding</span></div>
+    </div>
+  </div>
+  <a class="scroll8" href="#services"><span>SCROLL</span><i></i></a>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>Hardwood Flooring</span><i>✦</i><span>Herringbone &amp; Custom Patterns</span><i>✦</i><span>HEPA Dustless Sanding</span><i>✦</i><span>Luxury Vinyl Plank</span><i>✦</i><span>Floor Repairs</span><i>✦</i><span>Staircases &amp; Trim</span><i>✦</i>
+    <span>Hardwood Flooring</span><i>✦</i><span>Herringbone &amp; Custom Patterns</span><i>✦</i><span>HEPA Dustless Sanding</span><i>✦</i><span>Luxury Vinyl Plank</span><i>✦</i><span>Floor Repairs</span><i>✦</i><span>Staircases &amp; Trim</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ================= STATS ================= -->
+<section class="stats wrap" aria-label="Company stats">
+  <div class="stat"><b><span class="count" data-to="10">0</span>+</b><span data-i18n="st.1">Years of industry experience</span></div>
+  <div class="stat"><b><span class="count" data-to="1500">0</span>+</b><span data-i18n="st.2">Wood floors completed</span></div>
+  <div class="stat"><b><span class="count" data-to="100">0</span>%</b><span data-i18n="st.3">Licensed &amp; fully insured</span></div>
+  <div class="stat"><b><span class="count" data-to="5" data-dec="1">0</span>★</b><span data-i18n="st.4">Certified customer reviews</span></div>
+</section>
+
+
+<!-- ================= 3D FLOOR VISUALIZER ================= -->
+<section class="sec viz" id="viz">
+  <div class="wrap">
+    <div class="sec-top">
       <div>
-        <a class="logo" href="/" style="margin-bottom:8px">
-          <img src="/assets/logo.png" alt="A&amp;A Wood Floors, Inc">
-        </a>
-        Quality • Design • Durability · Licensed &amp; Fully Insured<br>
-        <span style="color:var(--tx)">aawoodfloorsinc.com</span>
+        <p class="kicker"><span class="dot"></span><span data-i18n="viz.kicker">3D floor visualizer</span></p>
+        <h2 data-i18n="viz.title">Design Your Floor <span class="red-tx">in 3D</span></h2>
       </div>
+      <p class="sec-lead" data-i18n="viz.lead">Choose a pattern, wood tone and finish, then drag the room to look around. When you like it, send it to us for a free quote.</p>
+    </div>
+    <div class="viz-ui">
+      <div class="room-wrap" id="room-wrap">
+        <div class="room" id="room">
+          <div class="face floor" id="floor"><span class="sheen" id="sheen"></span><span class="sun"></span></div>
+          <div class="face rwall back"><span class="win"></span><span class="base"></span></div>
+          <div class="face rwall left"><span class="base"></span></div>
+          <div class="face rwall right"><span class="base"></span></div>
+          <img class="face dog" id="dog" src="assets/mascot.webp" alt="">
+        </div>
+        <span class="drag-hint" data-i18n="viz.drag">⟲ Drag to rotate</span>
+      </div>
+      <aside class="viz-panel">
+        <h4 data-i18n="viz.p">Pattern</h4>
+        <div class="opt-row" id="v-pattern">
+          <button class="on" data-v="straight" data-i18n="viz.p1">Straight plank</button>
+          <button data-v="herringbone" data-i18n="viz.p2">Herringbone</button>
+          <button data-v="basket" data-i18n="viz.p3">Basketweave</button>
+        </div>
+        <h4 data-i18n="viz.t">Wood tone</h4>
+        <div class="swatches" id="v-tone">
+          <button class="on" data-v="natural" style="--c:#cfa97a" aria-label="Natural White Oak"></button>
+          <button data-v="honey" style="--c:#d39550" aria-label="Honey Pine"></button>
+          <button data-v="red" style="--c:#b06a48" aria-label="Red Oak"></button>
+          <button data-v="walnut" style="--c:#6e4830" aria-label="American Walnut"></button>
+          <button data-v="ebony" style="--c:#33251e" aria-label="Rich Ebony"></button>
+        </div>
+        <p class="tone-name" id="tone-name">Natural White Oak</p>
+        <h4 data-i18n="viz.f">Finish</h4>
+        <div class="opt-row" id="v-finish">
+          <button data-v="matte" data-i18n="viz.f1">Matte</button>
+          <button class="on" data-v="satin" data-i18n="viz.f2">Satin</button>
+          <button data-v="gloss" data-i18n="viz.f3">Gloss</button>
+        </div>
+        <div class="viz-sum">
+          <small data-i18n="viz.sel">Your selection</small>
+          <b id="viz-sum">Straight plank · Natural White Oak · Satin</b>
+          <a class="pill-btn red" href="#contact" id="viz-quote" data-i18n="viz.btn">Quote this floor</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= BEFORE / AFTER ================= -->
+<section class="sec" id="transform">
+  <div class="wrap">
+    <div class="sec-top">
       <div>
-        <a href="tel:+19179304105">(917) 930-4105</a> · <a href="tel:+19178611492">(917) 861-1492</a><br>
-        <a href="mailto:aawoodflooring22@gmail.com">aawoodflooring22@gmail.com</a><br>
-        Service Areas: New York, New Jersey &amp; Connecticut (Meriden, CT base)<br>
-        Operating Hours: Mon–Sat 7:00 AM – 6:00 PM<br>
-        © 2026 A&amp;A Wood Flooring, Inc. All rights reserved.
+        <p class="kicker"><span class="dot"></span><span data-i18n="ba.kicker">Before &amp; after</span></p>
+        <h2 data-i18n="ba.title">Drag to See the <span class="red-tx">Transformation</span></h2>
+      </div>
+      <div class="seg" role="tablist" id="ba-seg">
+        <button role="tab" aria-selected="true" data-pair="0" data-i18n="ba.p1">Border inlay</button>
+        <button role="tab" aria-selected="false" data-pair="1" data-i18n="ba.p2">Staircase</button>
       </div>
     </div>
-  </footer>
+    <div class="ba" id="ba">
+      <img class="ba-after" id="ba-after" src="assets/imagenes/Unknown--.jpg" alt="Finished floor">
+      <div class="ba-before" id="ba-before"><img id="ba-before-img" src="assets/imagenes/Unknown-.jpg" alt="Floor during installation"></div>
+      <span class="ba-lbl l" data-i18n="ba.during">During installation</span>
+      <span class="ba-lbl r" data-i18n="ba.after">Finished</span>
+      <div class="ba-handle" id="ba-handle" role="slider" tabindex="0" aria-label="Compare during and finished" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>⟷</span></div>
+    </div>
+  </div>
+</section>
 
-  <script src="/script.js"></script>
+<!-- ================= HORIZONTAL PROJECTS ================= -->
+<section class="hscroll" id="projects">
+  <div class="hs-sticky">
+    <div class="wrap hs-head">
+      <div>
+        <p class="kicker"><span class="dot"></span><span data-i18n="hs.kicker">Selected projects</span></p>
+        <h2 data-i18n="hs.title">Scroll Through <span class="red-tx">Our Floors</span></h2>
+      </div>
+      <div class="hs-count"><b id="hs-i">01</b> / <span id="hs-n">10</span></div>
+    </div>
+    <div class="hs-track" id="hs-track"></div>
+    <div class="wrap"><div class="hs-bar"><span id="hs-bar"></span></div></div>
+  </div>
+</section>
+
+<!-- ================= SERVICES (interactive) ================= -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-top">
+      <div>
+        <p class="kicker"><span class="dot"></span><span data-i18n="svc.kicker">Our core expertise</span></p>
+        <h2 data-i18n="svc.title">Comprehensive Flooring <span class="red-tx">for Homes &amp; Businesses</span></h2>
+      </div>
+      <p class="sec-lead" data-i18n="svc.lead">Engineered for high durability and architectural beauty in condos, suburban homes, brownstones, and commercial spaces.</p>
+    </div>
+
+    <div class="svc-ui">
+      <div class="svc-list" role="tablist" aria-label="Services" id="svc-list"></div>
+      <article class="svc-panel" id="svc-panel" role="tabpanel">
+        <div class="svc-img"><img id="svc-img" src="assets/imagenes/Unknown-7.jpg" alt=""></div>
+        <div class="svc-body">
+          <span class="tag" id="svc-tag">POPULAR</span>
+          <h3 id="svc-name">Hardwood Flooring</h3>
+          <p id="svc-desc"></p>
+          <a class="pill-btn red" href="#contact" id="svc-cta">Request Hardwood Quote →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="sec gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-top">
+      <div>
+        <p class="kicker"><span class="dot"></span><span data-i18n="gal.kicker">Portfolio of real projects</span></p>
+        <h2 data-i18n="gal.title">Our Work. <span class="red-tx">Your Inspiration.</span></h2>
+      </div>
+      <p class="sec-lead" data-i18n="gal.lead">Real flooring installations, custom staining and dustless refinishing filmed in the field across New York, New Jersey and Connecticut.</p>
+    </div>
+
+    <div class="seg seg-lg" role="tablist" aria-label="Gallery" id="gal-seg">
+      <button role="tab" aria-selected="true" aria-controls="pane-videos" data-pane="videos"><span data-i18n="gal.videos">Video Reels</span> <em>10</em></button>
+      <button role="tab" aria-selected="false" aria-controls="pane-photos" data-pane="photos"><span data-i18n="gal.photos">Photo Gallery</span> <em>15</em></button>
+    </div>
+
+    <div class="pane" id="pane-videos" role="tabpanel">
+      <div class="studio">
+        <div class="player">
+          <div class="player-frame">
+            <video id="player" playsinline controls preload="metadata"></video>
+            <button class="player-cover" id="player-cover" aria-label="Play video"><span class="play-ic xl"></span></button>
+          </div>
+          <div class="player-bar">
+            <div><small id="p-count">01 / 10</small><h3 id="p-title"></h3></div>
+            <div class="arrows">
+              <button id="p-prev" aria-label="Previous video">‹</button>
+              <button id="p-next" aria-label="Next video">›</button>
+            </div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="reels" id="reels" aria-label="Video list"></div>
+          <div class="reel-cta">
+            <img src="assets/mascot.webp" alt="" aria-hidden="true">
+            <div>
+              <b data-i18n="gal.side1">Craftsmanship in motion</b>
+              <p data-i18n="gal.side2">Watch real installations, custom staining and dustless refinishing in the field.</p>
+            </div>
+            <a class="pill-btn white" href="#contact" data-i18n="gal.side3">Get my estimate</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-photos" role="tabpanel" hidden>
+      <div class="filters" id="filters">
+        <button class="on" data-filter="all" data-i18n="gal.f.all">All Projects</button>
+        <button data-filter="finished" data-i18n="gal.f.finished">Finished</button>
+        <button data-filter="progress" data-i18n="gal.f.progress">In Progress</button>
+        <button data-filter="stairs" data-i18n="gal.f.stairs">Stairs</button>
+      </div>
+      <div class="wall" id="wall"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY A&A (benefits / credentials / promise) ================= -->
+<section class="sec" id="benefits">
+  <div class="wrap">
+    <div class="sec-top center">
+      <div>
+        <p class="kicker"><span class="dot"></span><span data-i18n="why.kicker">Benefits of A&amp;A</span></p>
+        <h2 data-i18n="why.title">Engineered Excellence <span class="red-tx">From Subfloor to Finish</span></h2>
+        <p class="sec-lead mid" data-i18n="why.lead">Far more than a beautifully installed floor: total peace of mind backed by certified flooring specialists.</p>
+      </div>
+    </div>
+    <div class="center-row">
+      <div class="seg" role="tablist" aria-label="Why A&amp;A" id="why-seg">
+        <button role="tab" aria-selected="true" data-set="benefits" data-i18n="why.t1">Benefits</button>
+        <button role="tab" aria-selected="false" data-set="credentials" data-i18n="why.t2">Credentials &amp; Safety</button>
+        <button role="tab" aria-selected="false" data-set="promise" data-i18n="why.t3">Our Promise</button>
+      </div>
+    </div>
+    <div class="why-grid" id="why-grid"></div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="sec how" id="how">
+  <div class="wrap">
+    <div class="sec-top center">
+      <div>
+        <p class="kicker"><span class="dot"></span><span data-i18n="how.kicker">The workflow</span></p>
+        <h2 data-i18n="how.title">From Consultation to Finished Floor <span class="red-tx">in 3 Clear Steps</span></h2>
+      </div>
+    </div>
+    <div class="steps" id="steps">
+      <div class="steps-line"><span id="steps-fill"></span></div>
+      <div class="step"><span class="s-num">1</span><h3 data-i18n="how.1t">In-Home Inspection &amp; Moisture Testing</h3><p data-i18n="how.1d">We visit your site with physical wood samples, stain swatches, and electronic subfloor moisture meters. Our comprehensive quote is 100% free.</p></div>
+      <div class="step"><span class="s-num">2</span><h3 data-i18n="how.2t">Acclimation &amp; Laser Leveling</h3><p data-i18n="how.2d">Boards acclimate to your interior climate while subfloors are laser-leveled and secured with acoustic underlayment for a silent, stable floor.</p></div>
+      <div class="step"><span class="s-num">3</span><h3 data-i18n="how.3t">Artisan Joinery &amp; HEPA Finish</h3><p data-i18n="how.3d">Master crews execute every joint with tight tolerances, vacuuming continuously with HEPA units and sealing with commercial low-VOC Bona coatings.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ESTIMATOR ================= -->
+<section class="sec" id="estimator">
+  <div class="wrap">
+    <div class="sec-top">
+      <div>
+        <p class="kicker"><span class="dot"></span><span data-i18n="est.kicker">Preliminary estimate calculator</span></p>
+        <h2 data-i18n="est.title">Estimate Your Flooring <span class="red-tx">Investment in Seconds</span></h2>
+      </div>
+      <p class="sec-lead" data-i18n="est.lead">Real-time projection based on current Tri-State material grades and skilled labor rates.</p>
+    </div>
+    <div class="est">
+      <div class="est-l">
+        <label class="lbl" data-i18n="est.svc">Select flooring service</label>
+        <div class="est-opts" id="est-opts">
+          <button type="button" class="on" data-r="4,7"><b data-i18n="est.o1">Sanding &amp; Refinishing</b><small>$4 – $7 / sq ft</small></button>
+          <button type="button" data-r="8,14"><b data-i18n="est.o2">Hardwood Installation</b><small>$8 – $14 / sq ft</small></button>
+          <button type="button" data-r="5,9"><b data-i18n="est.o3">Luxury Vinyl Plank</b><small>$5 – $9 / sq ft</small></button>
+          <button type="button" data-r="12,20"><b data-i18n="est.o4">Herringbone &amp; Patterns</b><small>$12 – $20 / sq ft</small></button>
+          <button type="button" data-r="6,10"><b data-i18n="est.o5">Precision Floor Repair</b><small>$6 – $10 / sq ft</small></button>
+        </div>
+        <label class="lbl" for="rng"><span data-i18n="est.sqft">Square footage</span></label>
+        <div class="sq-row">
+          <input type="range" id="rng" min="100" max="4000" step="50" value="850" aria-label="Square footage">
+          <input type="number" id="sf-num" min="50" max="10000" step="50" value="850" aria-label="Square footage number">
+          <span class="unit">sq ft</span>
+        </div>
+        <div class="chips">
+          <button type="button" data-v="200" data-i18n="est.c1">Single Room (200 sq ft)</button>
+          <button type="button" data-v="1200" data-i18n="est.c2">Average Home (1,200 sq ft)</button>
+          <button type="button" data-v="3500" data-i18n="est.c3">Full Estate (3,500 sq ft)</button>
+        </div>
+        <ul class="incl">
+          <li><b data-i18n="est.i1k">Property</b><span data-i18n="est.i1v">Residential / Commercial / Co-op</span></li>
+          <li><b data-i18n="est.i2k">Inspection</b><span data-i18n="est.i2v">Free on-site laser precision estimate</span></li>
+          <li><b data-i18n="est.i3k">Includes</b><span data-i18n="est.i3v">Labor, tools &amp; HEPA dust containment</span></li>
+        </ul>
+      </div>
+      <div class="est-r">
+        <img class="peek" src="assets/mascot.webp" alt="" aria-hidden="true">
+        <small data-i18n="est.out">Estimated total investment</small>
+        <div class="out" id="out">$3,400 – $5,950</div>
+        <p data-i18n="est.inc">Includes standard preparation, installation/finishing labor, and protective HEPA dust control.</p>
+        <a class="pill-btn white big" href="#contact" id="lock" data-i18n="est.btn">Lock In This Free Estimate</a>
+        <span class="disc" data-i18n="est.disc">* Preliminary estimate based on standard sq ft ranges, not a guaranteed quotation. Exact price is confirmed during your complimentary on-site moisture and subfloor inspection.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="sec" id="testimonials">
+  <div class="wrap">
+    <div class="sec-top">
+      <div>
+        <p class="kicker"><span class="dot"></span><span data-i18n="rev.kicker">Verified testimonials</span></p>
+        <h2 data-i18n="rev.title">Trusted by Homeowners <span class="red-tx">Across the Tri-State</span></h2>
+      </div>
+      <div class="score"><b>5.0</b><span>★★★★★</span><small data-i18n="rev.score">verified clients · NY · NJ · CT</small></div>
+    </div>
+    <div class="t-wrap">
+      <div class="t-track" id="t-track">
+        <figure class="t-card"><div class="stars">★★★★★</div><blockquote data-i18n="rev.1">“A&amp;A transformed our 30-year-old oak floors into something out of an architectural magazine. The dustless sanding was remarkably clean, and they tested 4 stain samples right on the floor. Truly master craftsmanship.”</blockquote><figcaption><b>David R.</b> Westchester, NY · <span data-i18n="rev.1s">Sanding &amp; Staining · October 2025</span></figcaption></figure>
+        <figure class="t-card"><div class="stars">★★★★★</div><blockquote data-i18n="rev.2">“Other contractors were intimidated by the intricate cuts, but A&amp;A executed our herringbone with surgical precision. The lines are razor sharp and the borders seamless. Highly recommend!”</blockquote><figcaption><b>Elena M.</b> Stamford, CT · <span data-i18n="rev.2s">Herringbone · November 2025</span></figcaption></figure>
+        <figure class="t-card"><div class="stars">★★★★★</div><blockquote data-i18n="rev.3">“Installed luxury vinyl plank throughout our 2-bedroom condo and staircase. On time every morning and finished ahead of schedule. Zero scratches with our two golden retrievers.”</blockquote><figcaption><b>Michael T.</b> Hoboken, NJ · <span data-i18n="rev.3s">Luxury Vinyl Plank · January 2026</span></figcaption></figure>
+      </div>
+      <div class="t-nav">
+        <button id="t-prev" aria-label="Previous review">‹</button>
+        <div class="t-dots" id="t-dots"></div>
+        <button id="t-next" aria-label="Next review">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div class="about-media">
+      <div class="about-ring"></div>
+      <img class="about-mascot" src="assets/mascot.webp" alt="A&amp;A Wood Flooring mascot" loading="lazy">
+    </div>
+    <div>
+      <p class="kicker"><span class="dot"></span><span data-i18n="ab.kicker">About A&amp;A Wood Flooring</span></p>
+      <h2 data-i18n="ab.title">Over a Decade of <span class="red-tx">Master Artisan Craftsmanship</span></h2>
+      <p class="sec-lead wide" data-i18n="ab.lead">Founded on principles of uncompromised wood selection, precision joinery, and clean execution, A&amp;A Wood Flooring, Inc. serves discerning property owners throughout the Tri-State area.</p>
+      <blockquote class="quote" data-i18n="ab.quote">“Customer satisfaction is our goal! We guarantee that our flooring services will be fulfilled to your exact specifications and expectations every single time.”</blockquote>
+      <div class="about-cta">
+        <a class="pill-btn red" href="#contact" data-i18n="ab.cta1">Request an Estimate</a>
+        <a class="pill-btn ghost" href="locations/index.html" data-i18n="ab.cta2">View Service Areas</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCATIONS ================= -->
+<section class="sec" id="locations">
+  <div class="wrap">
+    <div class="sec-top">
+      <div>
+        <p class="kicker"><span class="dot"></span><span data-i18n="loc.kicker">Regional coverage</span></p>
+        <h2 data-i18n="loc.title">Verified Service Areas <span class="red-tx">Across NY, NJ &amp; CT</span></h2>
+      </div>
+      <p class="sec-lead" data-i18n="loc.lead">We provide complimentary on-site travel, bringing real wood samples and diagnostic tools directly to your doorstep.</p>
+    </div>
+    <div class="loc-grid">
+      <a class="loc" href="locations/new-york/index.html"><span class="st">NY</span><h3 data-i18n="loc.ny">New York</h3><p data-i18n="loc.nyd">Manhattan &amp; brownstones, Brooklyn, Queens, Bronx, Staten Island, Westchester County and Long Island.</p><div class="tags"><span>Manhattan</span><span>Brooklyn</span><span>Queens</span><span>Westchester</span><span>Long Island</span></div></a>
+      <a class="loc" href="locations/new-jersey/index.html"><span class="st">NJ</span><h3 data-i18n="loc.nj">New Jersey</h3><p data-i18n="loc.njd">Hoboken, Jersey City, Newark, Bergen County, Hudson, Essex, Union, Passaic and Morris County.</p><div class="tags"><span>Hoboken</span><span>Jersey City</span><span>Bergen</span><span>Essex</span><span>Hudson</span></div></a>
+      <a class="loc" href="locations/connecticut/index.html"><span class="st">CT</span><h3 data-i18n="loc.ct">Connecticut</h3><p data-i18n="loc.ctd">Based in Meriden, CT. Fairfield County (Greenwich, Stamford, Westport, Darien), New Haven and Hartford County.</p><div class="tags"><span>Meriden (HQ)</span><span>Greenwich</span><span>Stamford</span><span>New Haven</span><span>Fairfield</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq">
+  <div class="wrap narrow">
+    <div class="sec-top center">
+      <div>
+        <p class="kicker"><span class="dot"></span><span data-i18n="faq.kicker">Frequently asked questions</span></p>
+        <h2 data-i18n="faq.title">Everything You Need to Know <span class="red-tx">About Your Project</span></h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details><summary data-i18n="faq.1q">What is HEPA dustless floor sanding and how does it protect my home?</summary><p data-i18n="faq.1a">Dustless sanding uses two-stage industrial vacuum units with certified 99.97% HEPA filters connected directly to the sanding equipment. It captures wood dust at the point of contact, keeping your air clean, protecting furniture, and preventing duct contamination.</p></details>
+      <details><summary data-i18n="faq.2q">How long do hardwood boards need to acclimate before installation?</summary><p data-i18n="faq.2a">Solid hardwood generally requires 5 to 7 days to acclimate to your interior temperature and humidity. Engineered flooring typically acclimates in 48 to 72 hours. We always measure subfloor and wood moisture with calibrated pin meters before installation.</p></details>
+      <details><summary data-i18n="faq.3q">Are your floor finishes pet-friendly and low in VOCs?</summary><p data-i18n="faq.3a">Yes. We use premium commercial-grade waterborne finishes (such as Bona Traffic HD) that are GREENGUARD Gold certified for low chemical emissions. They cure rapidly, emit virtually zero odor, and resist pet claws and daily wear.</p></details>
+      <details><summary data-i18n="faq.4q">Do you provide Certificates of Insurance (COI) for NYC co-ops and condos?</summary><p data-i18n="faq.4a">Yes. We carry full commercial liability and workers’ compensation insurance, and routinely generate building-specific COIs naming your property management and building board as additional insured.</p></details>
+      <details><summary data-i18n="faq.5q">How does the free in-home estimate process work?</summary><p data-i18n="faq.5a">An experienced estimator visits your home with real wood samples, stain swatches, and moisture diagnostic tools. We measure your spaces with laser precision, evaluate the subfloor, and provide a clear written estimate with no hidden fees.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div class="contact-l">
+        <p class="kicker"><span class="dot"></span><span data-i18n="ct.kicker">Free estimate &amp; consultation</span></p>
+        <h2 data-i18n="ct.title">Let’s Bring Your <span class="red-tx">Flooring Project to Life</span></h2>
+        <p class="sec-lead" data-i18n="ct.lead">Talk directly with our estimators. We arrive with physical wood samples, stain swatches, and subfloor diagnostic tools.</p>
+        <div class="c-items">
+          <div><small data-i18n="ct.k1">Direct phone lines</small><a href="tel:+19179304105">(917) 930-4105</a><a href="tel:+19178611492">(917) 861-1492</a></div>
+          <div><small data-i18n="ct.k2">Email inquiries</small><a href="mailto:aawoodflooring22@gmail.com">aawoodflooring22@gmail.com</a><span class="sub" data-i18n="ct.v2">Send blueprints, drawings or photos</span></div>
+          <div><small data-i18n="ct.k3">Service regions</small><b>NY • NJ • CT</b><span class="sub" data-i18n="ct.v3">Based in Meriden, CT</span></div>
+          <div><small data-i18n="ct.k4">Hours of operation</small><b data-i18n="ct.v4">Mon–Sat: 7:00 AM – 6:00 PM</b><span class="sub" data-i18n="ct.v4b">Emergency appointments available</span></div>
+        </div>
+        <img class="contact-mascot" src="assets/mascot.webp" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <form class="form" id="form" novalidate>
+        <h3 data-i18n="ct.fh">Request Your Free On-Site Estimate</h3>
+        <p class="f-sub" data-i18n="ct.fs">Complete this form or message us on WhatsApp for an immediate response.</p>
+        <input type="text" id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row2 sel">
+          <select id="pt" aria-label="Property type">
+            <option value="Residential Home" data-i18n="ct.p1">Residential Home / Single Family</option>
+            <option value="Condo / Co-op" data-i18n="ct.p2">Apartment / Condo / Co-op</option>
+            <option value="Commercial Space" data-i18n="ct.p3">Commercial / Retail Space</option>
+            <option value="Historic Brownstone" data-i18n="ct.p4">Historic Brownstone / Renovation</option>
+          </select>
+          <select id="cs" aria-label="Service">
+            <option value="Sanding & Refinishing" data-i18n="ct.s1">Sanding &amp; Refinishing (Dustless HEPA)</option>
+            <option value="Hardwood Flooring Installation" data-i18n="ct.s2">Hardwood Flooring Installation</option>
+            <option value="Luxury Vinyl Plank (LVP)" data-i18n="ct.s3">Luxury Vinyl Plank (100% Waterproof)</option>
+            <option value="Herringbone & Custom Patterns" data-i18n="ct.s4">Herringbone &amp; Custom Inlay Patterns</option>
+            <option value="Precision Floor Repair" data-i18n="ct.s5">Precision Floor Repair &amp; Board Weaving</option>
+            <option value="Staircases & Moldings" data-i18n="ct.s6">Staircases, Moldings &amp; Trims</option>
+          </select>
+        </div>
+        <div class="row2">
+          <input id="nm" required placeholder="Full name *" data-i18n-ph="ct.name">
+          <input id="ph" type="tel" required placeholder="Phone number *" data-i18n-ph="ct.tel">
+        </div>
+        <div class="row2">
+          <input id="em" type="email" placeholder="Email address (optional)" data-i18n-ph="ct.email">
+          <input id="lc" required placeholder="Project location * (City / ZIP)" data-i18n-ph="ct.loc">
+        </div>
+        <input id="ar" placeholder="Approx. area (sq ft)" data-i18n-ph="ct.area">
+        <textarea id="nt" rows="3" placeholder="Tell us about your project (wood species, timeline, rooms)…" data-i18n-ph="ct.notes"></textarea>
+        <p class="form-msg" id="form-msg" role="alert"></p>
+        <div class="f-actions">
+          <button class="pill-btn red big" type="submit" data-i18n="ct.send">Request Free Estimate</button>
+          <button class="pill-btn wa big" type="button" id="wa" data-i18n="ct.wa">Send via WhatsApp</button>
+        </div>
+        <p class="privacy" data-i18n="ct.priv">We respect your privacy. Your information is only used to provide your flooring estimate and is never shared with third parties.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div>
+      <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="38" height="38"><span>A&amp;A <i>Wood Flooring</i><small>Inc.</small></span></a>
+      <p class="f-tag" data-i18n="ft.tag">Quality • Design • Durability · Licensed &amp; Fully Insured</p>
+    </div>
+    <div class="f-info">
+      <a href="tel:+19179304105">(917) 930-4105</a> · <a href="tel:+19178611492">(917) 861-1492</a><br>
+      <a href="mailto:aawoodflooring22@gmail.com">aawoodflooring22@gmail.com</a><br>
+      <span data-i18n="ft.areas">Service Areas: New York, New Jersey &amp; Connecticut (Meriden, CT base)</span><br>
+      © 2026 A&amp;A Wood Flooring, Inc.
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky actions -->
+<div class="sticky">
+  <a class="st-btn wa" href="https://wa.me/19179304105" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
+  <a class="st-btn call" href="tel:+19179304105" aria-label="Call (917) 930-4105"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg><span>(917) 930-4105</span></a>
+</div>
+
+<!-- Photo viewer -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-x" id="lb-x" aria-label="Close">×</button>
+  <button class="lb-n prev" id="lb-prev" aria-label="Previous">‹</button>
+  <figure class="lb-stage" id="lb-stage"></figure>
+  <button class="lb-n next" id="lb-next" aria-label="Next">›</button>
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
+<script src="main.js?v=20261207"></script>
 </body>
 </html>

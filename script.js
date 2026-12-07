@@ -398,4 +398,531 @@ document.addEventListener('DOMContentLoaded', function () {
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
   }
+
+  // ========================================================================
+  // 7. Automatic Infinite Photo Carousel & Lightbox (assets/imagenes/)
+  // ========================================================================
+  const carouselViewport = document.getElementById('aa-carousel-viewport');
+  const carouselTrack = document.getElementById('aa-carousel-track');
+  const carouselDotsWrap = document.getElementById('aa-carousel-dots');
+  const carouselCounter = document.getElementById('aa-carousel-counter');
+  const prevBtn = document.getElementById('aa-prev-btn');
+  const nextBtn = document.getElementById('aa-next-btn');
+
+  const isEs = (document.documentElement.lang || '').toLowerCase().startsWith('es');
+
+  const PORTFOLIO_PHOTOS = [
+    { file: 'termininado1.jpg', en: 'Finished Hardwood Craftsmanship', es: 'Piso de Madera Terminado' },
+    { file: 'Unknown.jpg', en: 'Custom Wood Flooring Project', es: 'Instalación de Madera Fina' },
+    { file: 'Unknown-.jpg', en: 'Precision Flooring Finish', es: 'Acabado de Alta Precisión' },
+    { file: 'Unknown--.jpg', en: 'Artisan Hardwood Detail', es: 'Detalle Artesanal en Madera' },
+    { file: 'Unknown1.jpg', en: 'Refinished Wood Surface', es: 'Superficie Restaurada y Sellada' },
+    { file: 'Unknown2.jpg', en: 'Seamless Plank Alignment', es: 'Alineación Perfecta de Tablas' },
+    { file: 'Unknown3.jpg', en: 'Residential Wood Installation', es: 'Instalación Residencial de Lujo' },
+    { file: 'Unknown-2.jpg', en: 'Wide-Plank Flooring Finish', es: 'Piso de Madera de Tabla Ancha' },
+    { file: 'Unknown-3.jpg', en: 'Natural Grain Preservation', es: 'Veta Natural Protegida' },
+    { file: 'Unknown-4.jpg', en: 'Custom Staining & Sealing', es: 'Tinte y Sellado Personalizado' },
+    { file: 'Unknown-5.jpg', en: 'Staircase & Trim Joinery', es: 'Carpintería en Escaleras y Molduras' },
+    { file: 'Unknown-6.jpg', en: 'Dustless Sanding Result', es: 'Resultado de Lijado sin Polvo' },
+    { file: 'Unknown-7.jpg', en: 'Handcrafted Floor Border', es: 'Bordes y Transiciones Artesanales' },
+    { file: 'Unknown-8.jpg', en: 'Satin Polyurethane Coat', es: 'Barniz Satinado de Alto Tráfico' },
+    { file: 'Unknown-9.jpg', en: 'Completed Tri-State Project', es: 'Proyecto Completado en NY • NJ • CT' }
+  ];
+
+  if (carouselViewport && carouselTrack) {
+    const totalPhotos = PORTFOLIO_PHOTOS.length;
+    const zoomIconSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm.5-7H9v2H7v1h2v2h1v-2h2V9h-2V7z"/></svg>';
+
+    // Build duplicated track [Set A, Set B] for mathematically seamless infinite loop
+    const trackFragment = document.createDocumentFragment();
+    for (let cycle = 0; cycle < 2; cycle++) {
+      PORTFOLIO_PHOTOS.forEach(function (photo, idx) {
+        const title = isEs ? photo.es : photo.en;
+        const slide = document.createElement('article');
+        slide.className = 'aa-slide';
+        slide.setAttribute('data-index', String(idx));
+        if (cycle === 1) {
+          slide.setAttribute('aria-hidden', 'true');
+        }
+
+        const media = document.createElement('div');
+        media.className = 'aa-slide-media';
+        media.setAttribute('role', 'button');
+        media.setAttribute('tabindex', cycle === 0 ? '0' : '-1');
+        media.setAttribute('aria-label', (isEs ? 'Ampliar foto: ' : 'Enlarge photo: ') + title);
+
+        const img = document.createElement('img');
+        img.src = '/assets/imagenes/' + photo.file;
+        img.alt = title + ' — A&A Wood Flooring, Inc.';
+        img.loading = 'eager';
+        img.decoding = 'async';
+        img.draggable = false;
+
+        const zoomBadge = document.createElement('span');
+        zoomBadge.className = 'aa-slide-zoom';
+        zoomBadge.innerHTML = zoomIconSvg;
+
+        media.appendChild(img);
+        media.appendChild(zoomBadge);
+
+        const caption = document.createElement('div');
+        caption.className = 'aa-slide-caption';
+        caption.innerHTML =
+          '<span class="aa-slide-title">' + title + '</span>' +
+          '<span class="aa-slide-tag">#' + String(idx + 1).padStart(2, '0') + '</span>';
+
+        slide.appendChild(media);
+        slide.appendChild(caption);
+        trackFragment.appendChild(slide);
+      });
+    }
+    carouselTrack.appendChild(trackFragment);
+
+    // Build indicator dots
+    const dotButtons = [];
+    if (carouselDotsWrap) {
+      const dotsFragment = document.createDocumentFragment();
+      PORTFOLIO_PHOTOS.forEach(function (photo, idx) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'aa-dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+        dot.setAttribute('aria-label', (isEs ? 'Ir a la imagen ' : 'Go to slide ') + (idx + 1));
+        dot.addEventListener('click', function () {
+          jumpToSlide(idx);
+        });
+        dotButtons.push(dot);
+        dotsFragment.appendChild(dot);
+      });
+      carouselDotsWrap.appendChild(dotsFragment);
+    }
+
+    // Create Lightbox singleton in DOM
+    const lightbox = document.createElement('div');
+    lightbox.id = 'aa-lightbox';
+    lightbox.className = 'aa-lightbox';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', isEs ? 'Visor de fotografía ampliada' : 'Enlarged project photograph viewer');
+    lightbox.innerHTML =
+      '<button type="button" class="aa-lightbox-close" aria-label="' + (isEs ? 'Cerrar visor' : 'Close viewer') + '">&times;</button>' +
+      '<button type="button" class="aa-lightbox-nav prev" aria-label="' + (isEs ? 'Foto anterior' : 'Previous photo') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>' +
+      '<div class="aa-lightbox-inner">' +
+        '<img class="aa-lightbox-img" src="" alt="">' +
+        '<div class="aa-lightbox-meta">' +
+          '<span class="aa-lightbox-count"></span>' +
+          '<span class="aa-lightbox-title"></span>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="aa-lightbox-nav next" aria-label="' + (isEs ? 'Siguiente foto' : 'Next photo') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg></button>';
+    document.body.appendChild(lightbox);
+
+    const lbImg = lightbox.querySelector('.aa-lightbox-img');
+    const lbCount = lightbox.querySelector('.aa-lightbox-count');
+    const lbTitle = lightbox.querySelector('.aa-lightbox-title');
+    const lbClose = lightbox.querySelector('.aa-lightbox-close');
+    const lbPrev = lightbox.querySelector('.aa-lightbox-nav.prev');
+    const lbNext = lightbox.querySelector('.aa-lightbox-nav.next');
+
+    // Continuous Carousel State
+    let scrollX = 0;
+    let singleSetWidth = 0;
+    let stepWidth = 296;
+    let pendingGlide = 0;
+    let isHovered = false;
+    let isFocused = false;
+    let isDragging = false;
+    let isLightboxOpen = false;
+    let pauseUntil = 0;
+    let suppressClickUntil = 0;
+    let currentDotIndex = 0;
+    let lightboxIndex = 0;
+    let lastFocusedElement = null;
+    let lastFrameTime = performance.now();
+
+    const AUTO_SCROLL_PX_PER_SEC = 38;
+
+    function measureTrack() {
+      const slides = carouselTrack.children;
+      if (slides.length >= totalPhotos + 1) {
+        const cycleWidth = slides[totalPhotos].offsetLeft - slides[0].offsetLeft;
+        if (cycleWidth > 0) {
+          singleSetWidth = cycleWidth;
+          stepWidth = singleSetWidth / totalPhotos;
+        }
+      }
+    }
+
+    function normalizeScroll() {
+      if (singleSetWidth <= 0) return;
+      while (scrollX >= singleSetWidth) scrollX -= singleSetWidth;
+      while (scrollX < 0) scrollX += singleSetWidth;
+    }
+
+    function updateActiveIndicators() {
+      if (stepWidth <= 0) return;
+      const idx = Math.round(scrollX / stepWidth) % totalPhotos;
+      if (idx !== currentDotIndex) {
+        currentDotIndex = idx;
+        if (carouselCounter) {
+          carouselCounter.textContent = (idx + 1) + ' / ' + totalPhotos;
+        }
+        dotButtons.forEach(function (dot, dIdx) {
+          const isActive = dIdx === idx;
+          dot.classList.toggle('active', isActive);
+          dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+      }
+    }
+
+    function pauseTemporarily(ms) {
+      pauseUntil = Math.max(pauseUntil, performance.now() + ms);
+    }
+
+    function stepCarousel(direction) {
+      measureTrack();
+      pendingGlide += direction * stepWidth;
+      pauseTemporarily(1800);
+    }
+
+    function jumpToSlide(targetIdx) {
+      measureTrack();
+      if (singleSetWidth <= 0) return;
+      const targetX = targetIdx * stepWidth;
+      let diff = targetX - scrollX;
+      if (diff > singleSetWidth / 2) diff -= singleSetWidth;
+      if (diff < -singleSetWidth / 2) diff += singleSetWidth;
+      pendingGlide = diff;
+      pauseTemporarily(2000);
+    }
+
+    function renderLightboxFrame(idx) {
+      lightboxIndex = ((idx % totalPhotos) + totalPhotos) % totalPhotos;
+      const photo = PORTFOLIO_PHOTOS[lightboxIndex];
+      const title = isEs ? photo.es : photo.en;
+      lbImg.src = '/assets/imagenes/' + photo.file;
+      lbImg.alt = title + ' — A&A Wood Flooring, Inc.';
+      lbCount.textContent = (lightboxIndex + 1) + ' / ' + totalPhotos;
+      lbTitle.textContent = title;
+    }
+
+    function openLightbox(idx) {
+      lastFocusedElement = document.activeElement;
+      isLightboxOpen = true;
+      renderLightboxFrame(idx);
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lbClose.focus();
+      trackEvent('view_portfolio_photo', { photo: PORTFOLIO_PHOTOS[lightboxIndex].file });
+    }
+
+    function closeLightbox() {
+      if (!isLightboxOpen) return;
+      isLightboxOpen = false;
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      pauseTemporarily(900);
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+    }
+
+    // Bind manual carousel controls
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        stepCarousel(-1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        stepCarousel(1);
+      });
+    }
+
+    // Bind slide clicks and keyboard Enter/Space to open Lightbox
+    carouselTrack.addEventListener('click', function (e) {
+      if (Date.now() < suppressClickUntil) return;
+      const media = e.target.closest('.aa-slide-media');
+      if (!media) return;
+      const slide = media.closest('.aa-slide');
+      if (!slide) return;
+      const idx = Number(slide.getAttribute('data-index')) || 0;
+      openLightbox(idx);
+    });
+
+    carouselTrack.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const media = e.target.closest('.aa-slide-media');
+        if (!media) return;
+        e.preventDefault();
+        const slide = media.closest('.aa-slide');
+        const idx = slide ? Number(slide.getAttribute('data-index')) || 0 : 0;
+        openLightbox(idx);
+      }
+    });
+
+    // Keyboard navigation on viewport
+    carouselViewport.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepCarousel(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepCarousel(1);
+      }
+    });
+
+    // Hover & focus pause/resume (mouse only for hover so touch taps do not stick)
+    carouselViewport.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse') isHovered = true;
+    });
+    carouselViewport.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse') isHovered = false;
+    });
+    carouselViewport.addEventListener('focusin', function () {
+      isFocused = true;
+    });
+    carouselViewport.addEventListener('focusout', function () {
+      isFocused = false;
+    });
+
+    // Smooth touch & mouse drag support
+    let pointerDown = false;
+    let startX = 0;
+    let startY = 0;
+    let lastClientX = 0;
+    let dragDistance = 0;
+    let horizontalLock = null;
+
+    carouselViewport.addEventListener('pointerdown', function (e) {
+      if (e.button && e.button !== 0) return;
+      measureTrack();
+      pointerDown = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      lastClientX = e.clientX;
+      dragDistance = 0;
+      horizontalLock = null;
+    });
+
+    window.addEventListener('pointermove', function (e) {
+      if (!pointerDown) return;
+      const totalDx = e.clientX - startX;
+      const totalDy = e.clientY - startY;
+
+      if (horizontalLock === null) {
+        if (Math.abs(totalDx) > 6 || Math.abs(totalDy) > 6) {
+          horizontalLock = Math.abs(totalDx) > Math.abs(totalDy);
+          if (!horizontalLock) {
+            pointerDown = false;
+            return;
+          }
+          isDragging = true;
+          pendingGlide = 0;
+          carouselViewport.classList.add('is-dragging');
+        } else {
+          return;
+        }
+      }
+
+      const delta = e.clientX - lastClientX;
+      lastClientX = e.clientX;
+      dragDistance += Math.abs(delta);
+      scrollX -= delta;
+      normalizeScroll();
+      carouselTrack.style.transform = 'translate3d(' + (-scrollX).toFixed(2) + 'px, 0, 0)';
+      updateActiveIndicators();
+    });
+
+    function endDrag() {
+      if (!pointerDown && !isDragging) return;
+      pointerDown = false;
+      if (isDragging) {
+        isDragging = false;
+        carouselViewport.classList.remove('is-dragging');
+        if (dragDistance > 8) {
+          suppressClickUntil = Date.now() + 260;
+        }
+        pauseTemporarily(1800);
+      }
+    }
+
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
+    // Lightbox events
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', function () {
+      renderLightboxFrame(lightboxIndex - 1);
+    });
+    lbNext.addEventListener('click', function () {
+      renderLightboxFrame(lightboxIndex + 1);
+    });
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!isLightboxOpen) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') renderLightboxFrame(lightboxIndex - 1);
+      else if (e.key === 'ArrowRight') renderLightboxFrame(lightboxIndex + 1);
+    });
+
+    // Main smooth animation loop (continuous automatic horizontal scroll)
+    function animateCarousel(now) {
+      const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = now;
+
+      if (singleSetWidth <= 0) {
+        measureTrack();
+      }
+
+      if (singleSetWidth > 0 && !isDragging && !isLightboxOpen) {
+        if (Math.abs(pendingGlide) > 0.35) {
+          const step = pendingGlide * Math.min(1, dt * 10);
+          scrollX += step;
+          pendingGlide -= step;
+        } else {
+          if (pendingGlide !== 0) {
+            scrollX += pendingGlide;
+            pendingGlide = 0;
+          }
+          if (!isHovered && !isFocused && now >= pauseUntil) {
+            scrollX += AUTO_SCROLL_PX_PER_SEC * dt;
+          }
+        }
+
+        normalizeScroll();
+        carouselTrack.style.transform = 'translate3d(' + (-scrollX).toFixed(2) + 'px, 0, 0)';
+        updateActiveIndicators();
+      }
+
+      requestAnimationFrame(animateCarousel);
+    }
+
+    window.addEventListener('resize', measureTrack);
+    measureTrack();
+    requestAnimationFrame(animateCarousel);
+  }
+
+  // ========================================================================
+  // 8. Project Video Gallery (assets/videos/)
+  // ========================================================================
+  const videoGrid = document.getElementById('aa-video-grid');
+
+  const PORTFOLIO_VIDEOS = [
+    { file: 'Unknown.mp4', poster: 'Unknown.jpg', en: 'Hardwood Craftsmanship Showcase', es: 'Exhibición de Pisos de Madera' },
+    { file: 'Unknown-4.mp4', poster: 'Unknown-4.jpg', en: 'Refinishing & Stain Application', es: 'Restauración y Aplicación de Tinte' },
+    { file: 'Unknown-5.mp4', poster: 'Unknown-5.jpg', en: 'Staircase & Flooring Precision', es: 'Precisión en Escaleras y Pisos' },
+    { file: 'Unknown-6.mp4', poster: 'Unknown-6.jpg', en: 'HEPA Dustless Sanding Process', es: 'Lijado sin Polvo Tecnología HEPA' },
+    { file: 'Unknown-3.mp4', poster: null, en: 'Custom Pattern Joinery', es: 'Uniones y Diseños a Medida' },
+    { file: 'Unknown-7.mp4', poster: null, en: 'On-Site Wood Preparation', es: 'Preparación de Madera en Obra' },
+    { file: 'Unknown-8.mp4', poster: null, en: 'Protective Polyurethane Finish', es: 'Sellado Protector de Poliuretano' },
+    { file: 'Unknown-9.mp4', poster: null, en: 'Seamless Board Installation', es: 'Instalación Continua de Tablas' },
+    { file: 'Unknown-10.mp4', poster: null, en: 'Detailed Edge & Trim Work', es: 'Detalles de Bordes y Molduras' },
+    { file: 'Unknown-11.mp4', poster: null, en: 'Complete Floor Transformation', es: 'Transformación Completa de Piso' }
+  ];
+
+  if (videoGrid) {
+    const playIconSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    const videosFragment = document.createDocumentFragment();
+    const allVideoElements = [];
+    const lazyPreviewVideos = [];
+
+    PORTFOLIO_VIDEOS.forEach(function (item, idx) {
+      const title = isEs ? item.es : item.en;
+      const card = document.createElement('article');
+      card.className = 'aa-video-card';
+
+      const frame = document.createElement('div');
+      frame.className = 'aa-video-frame';
+
+      const video = document.createElement('video');
+      video.className = 'aa-video-el';
+      video.controls = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('controlsList', 'nodownload');
+      video.preload = 'none';
+      video.setAttribute('aria-label', title);
+
+      if (item.poster) {
+        video.poster = '/assets/videos/' + item.poster;
+        video.src = '/assets/videos/' + item.file;
+      } else {
+        video.src = '/assets/videos/' + item.file + '#t=0.5';
+        lazyPreviewVideos.push(video);
+      }
+
+      const playOverlay = document.createElement('button');
+      playOverlay.type = 'button';
+      playOverlay.className = 'aa-video-play-overlay';
+      playOverlay.setAttribute('aria-label', (isEs ? 'Reproducir video: ' : 'Play video: ') + title);
+      playOverlay.innerHTML = '<span class="aa-video-play-circle">' + playIconSvg + '</span>';
+
+      playOverlay.addEventListener('click', function () {
+        video.play().catch(function () {});
+      });
+
+      video.addEventListener('play', function () {
+        card.classList.add('is-playing');
+        // Ensure individual playback: pause other active videos
+        allVideoElements.forEach(function (otherVideo) {
+          if (otherVideo !== video && !otherVideo.paused) {
+            otherVideo.pause();
+          }
+        });
+        trackEvent('play_project_video', { video: item.file });
+      });
+
+      video.addEventListener('pause', function () {
+        if (!video.seeking) {
+          card.classList.remove('is-playing');
+        }
+      });
+
+      video.addEventListener('ended', function () {
+        card.classList.remove('is-playing');
+      });
+
+      allVideoElements.push(video);
+      frame.appendChild(video);
+      frame.appendChild(playOverlay);
+
+      const meta = document.createElement('div');
+      meta.className = 'aa-video-meta';
+      meta.innerHTML =
+        '<h4 class="aa-video-title">' + title + '</h4>' +
+        '<span class="aa-video-badge">VIDEO ' + String(idx + 1).padStart(2, '0') + '</span>';
+
+      card.appendChild(frame);
+      card.appendChild(meta);
+      videosFragment.appendChild(card);
+    });
+
+    videoGrid.appendChild(videosFragment);
+
+    // Lazy-load metadata for posterless videos only when approaching viewport
+    if (lazyPreviewVideos.length > 0) {
+      if ('IntersectionObserver' in window) {
+        const videoObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.preload = 'metadata';
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '350px 0px' });
+
+        lazyPreviewVideos.forEach(function (vid) {
+          videoObserver.observe(vid);
+        });
+      } else {
+        lazyPreviewVideos.forEach(function (vid) {
+          vid.preload = 'metadata';
+        });
+      }
+    }
+  }
 });
