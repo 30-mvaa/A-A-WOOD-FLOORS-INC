@@ -1146,3 +1146,7 @@ html{overflow-x:clip}.about-media,.est-r{overflow:hidden}
   .hero8 h1{font-size:clamp(46px,4.9vw,74px)}
   .h8-copy p{max-width:440px}
 }
+
+/* fix: keep body from becoming a scroll container so the pinned (sticky) projects section works */
+html{overflow-x:clip}
+body{overflow-x:visible}
