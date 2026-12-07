@@ -1,0 +1,16 @@
+# Files that are part of the repo but should not be published by Cloudflare
+.git
+.gitignore
+.assetsignore
+.DS_Store
+node_modules
+.wrangler
+README.md
+DEPLOYMENT.md
+netlify.toml
+wrangler.jsonc
+_backup
+_to_delete
+nuevo-diseno
+diseno-*
+Claude outputs
