@@ -162,7 +162,7 @@
     'faq.5q': '¿Cómo funciona el presupuesto gratis a domicilio?', 'faq.5a': 'Un estimador con experiencia visita tu casa con muestras reales de madera, tintes y herramientas de diagnóstico de humedad. Medimos con láser, evaluamos el subsuelo y te damos un presupuesto claro por escrito, sin cargos ocultos.',
     'ct.kicker': 'Presupuesto y consulta gratis', 'ct.title': 'Hagamos Realidad <span class="red-tx">tu Proyecto de Pisos</span>',
     'ct.lead': 'Habla directamente con nuestros estimadores. Llegamos con muestras de madera, tintes y herramientas de diagnóstico del subsuelo.',
-    'ct.k1': 'Teléfonos directos', 'ct.k2': 'Correo electrónico', 'ct.v2': 'Envía planos, dibujos o fotos', 'ct.k3': 'Zonas de servicio', 'ct.v3': 'Con base en Meriden, CT',
+    'ct.k1': 'Teléfono directo', 'ct.k2': 'Correo electrónico', 'ct.v2': 'Envía planos, dibujos o fotos', 'ct.k3': 'Zonas de servicio', 'ct.v3': 'Con base en Meriden, CT',
     'ct.k4': 'Horario de atención', 'ct.v4': 'Lun–Sáb: 7:00 AM – 6:00 PM', 'ct.v4b': 'Citas de emergencia disponibles',
     'ct.fh': 'Solicita tu Presupuesto Gratis a Domicilio', 'ct.fs': 'Completa el formulario o escríbenos por WhatsApp para una respuesta inmediata.',
     'ct.p1': 'Casa residencial / Unifamiliar', 'ct.p2': 'Apartamento / Condominio / Co-op', 'ct.p3': 'Espacio comercial / Tienda', 'ct.p4': 'Brownstone histórico / Renovación',

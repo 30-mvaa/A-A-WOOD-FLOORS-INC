@@ -76,7 +76,7 @@ To appear in the Google Maps Local 3-Pack when customers search for *"hardwood f
 * **Business Name:** `A&A Wood Flooring, Inc.`
 * **Primary Category:** `Flooring contractor`
 * **Secondary Categories:** `Wood floor refinishing service`, `Floor sanding and polishing service`.
-* **Phone Number:** `(917) 930-4105` (Secondary: `(917) 861-1492`)
+* **Phone Number:** `(917) 930-4105`
 * **Website:** `https://aawoodfloorsinc.com`
 * **Opening Hours:** Monday – Saturday: 7:00 AM – 6:00 PM
 
