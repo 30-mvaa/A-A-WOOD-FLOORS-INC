@@ -106,8 +106,8 @@
     'ba.kicker': 'Antes y después', 'ba.title': 'Arrastra para Ver la <span class="red-tx">Transformación</span>', 'ba.p1': 'Borde decorativo', 'ba.p2': 'Escalera', 'ba.during': 'Durante la instalación', 'ba.after': 'Terminado',
     'hs.kicker': 'Proyectos seleccionados', 'hs.title': 'Recorre <span class="red-tx">Nuestros Pisos</span>', 'h6.kicker': '3D en vivo · Míranos instalar', 'h6.title': 'Instalamos Pisos<br>Que Vas a <span class="red-tx">Amar</span>.', 'h6.lead': 'Instalación de madera, espiga, lijado sin polvo y restauración en Nueva York, Nueva Jersey y Connecticut — con licencia, seguro y obsesionados con los detalles.', 'h6.hint': 'Arrastra la escena para mirar alrededor', 'nav.viz': 'Visualizador 3D',
     'hero.w1': 'Descubre', 'hero.w2': 'Pisos', 'hero.script': 'de Madera Premium', 'hero.explore': 'Ver nuestro trabajo', 'hero.bar': 'Madera · Espiga · Lijado sin polvo · Escaleras', 'hero.scroll': 'Baja',
-    'viz.kicker': 'Visualizador 3D de pisos', 'viz.title': 'Diseña tu Piso <span class="red-tx">en 3D</span>', 'viz.lead': 'Elige patrón, tono de madera y acabado, y arrastra el cuarto para mirar alrededor. Cuando te guste, envíanoslo para un presupuesto gratis.',
-    'viz.drag': '⟲ Arrastra para girar', 'viz.p': 'Patrón', 'viz.p1': 'Tabla recta', 'viz.p2': 'Espiga', 'viz.p3': 'Tejido de cesta', 'viz.t': 'Tono de madera', 'viz.f': 'Acabado', 'viz.f1': 'Mate', 'viz.f2': 'Satinado', 'viz.f3': 'Brillante', 'viz.sel': 'Tu selección', 'viz.btn': 'Cotizar este piso', 'nav.contact': 'Contacto', 'nav.menu': 'Menú', 'nav.why': 'Por qué A&amp;A',
+    'viz.kicker': 'Visualizador 3D de pisos', 'viz.title': 'Diseña tu Piso <span class="red-tx">en 3D</span>', 'viz.lead': 'Elige patrón, color de tinte DuraSeal y acabado, y arrastra el cuarto para mirar alrededor. Cuando te guste, envíanoslo para un presupuesto gratis.',
+    'viz.drag': '⟲ Arrastra para girar', 'viz.p': 'Patrón', 'viz.p1': 'Tabla recta', 'viz.p2': 'Espiga', 'viz.p3': 'Tejido de cesta', 'viz.t': 'Color de tinte · DuraSeal', 'viz.note': 'Los colores son aproximados. Probamos el tinte directamente en tu piso antes de aplicarlo.', 'viz.f': 'Acabado', 'viz.f1': 'Mate', 'viz.f2': 'Satinado', 'viz.f3': 'Brillante', 'viz.sel': 'Tu selección', 'viz.btn': 'Cotizar este piso', 'nav.contact': 'Contacto', 'nav.menu': 'Menú', 'nav.why': 'Por qué A&amp;A',
     'hero.title': 'Pisos de Madera <br>Premium', 'hero.rating': 'Calificación 5.0', 'hero.watch': 'Mira nuestro trabajo', 'hero.watch2': '10 videos · 15 fotos',
     'fd.loc': 'Ubicación', 'fd.svc': 'Servicio', 'nav.services': 'Servicios', 'nav.gallery': 'Galería', 'nav.estimator': 'Presupuesto', 'nav.reviews': 'Opiniones',
     'nav.about': 'Nosotros', 'nav.faq': 'Preguntas', 'nav.locations': 'Ubicaciones', 'nav.cta': 'Presupuesto Gratis',
@@ -381,16 +381,59 @@
   }
 
   /* ================= 3D FLOOR VISUALIZER ================= */
-  var TONES = {
-    natural: { c: [206, 170, 124], en: 'Natural White Oak', es: 'Roble Blanco Natural' },
-    honey:   { c: [212, 150, 82],  en: 'Honey Pine',        es: 'Pino Miel' },
-    red:     { c: [172, 104, 72],  en: 'Red Oak',           es: 'Roble Rojo' },
-    walnut:  { c: [108, 72, 49],   en: 'American Walnut',   es: 'Nogal Americano' },
-    ebony:   { c: [50, 37, 31],    en: 'Rich Ebony',        es: 'Ébano Intenso' }
-  };
+  // DuraSeal® stain colors (code, name, approximate RGB sampled from the DuraSeal color chart)
+  var DURASEAL = [
+    ['112', 'Golden Oak', [178, 127, 67]],
+    ['111', 'Provincial', [131, 88, 40]],
+    ['124', 'Special Walnut', [149, 97, 44]],
+    ['145', 'Golden Pecan', [184, 124, 47]],
+    ['140', 'Colonial Maple', [185, 118, 65]],
+    ['141', 'Fruitwood', [183, 133, 78]],
+    ['125', 'Red Mahogany', [81, 29, 11]],
+    ['133', 'English Chestnut', [124, 78, 31]],
+    ['135', 'Cherry', [182, 107, 48]],
+    ['170', 'Weathered Oak', [174, 141, 104]],
+    ['171', 'Dark Walnut', [88, 44, 12]],
+    ['175', 'Jacobean', [79, 46, 20]],
+    ['143/243', 'Sedona Red', [143, 87, 50]],
+    ['123/223', 'Coffee Brown', [86, 57, 47]],
+    ['139/239', 'Rosewood', [130, 84, 41]],
+    ['102/202', 'Nutmeg', [179, 129, 68]],
+    ['121/221', 'Golden Brown', [149, 97, 42]],
+    ['116/216', 'Antique Brown', [125, 92, 46]],
+    ['108/208', 'Royal Mahogany', [110, 73, 53]],
+    ['104/204', 'Chestnut', [136, 93, 52]],
+    ['172', 'Classic Gray', [136, 124, 106]],
+    ['110/210', 'Neutral', [225, 177, 108]],
+    ['137/237', 'Spice Brown', [112, 79, 42]],
+    ['199', 'True Black', [50, 40, 39]],
+    ['131/231', 'Ebony', [27, 24, 15]],
+    ['128/228', 'Medium Brown', [134, 98, 50]],
+    ['150', 'Gunstock', [170, 98, 56]],
+    ['122', 'Mesquite Red', [143, 80, 59]],
+    ['130', 'Early American', [157, 107, 48]],
+    ['101', 'Country White', [230, 223, 213]],
+    ['173', 'Espresso', [118, 81, 39]]
+  ];
+  var TONES = {};
+  DURASEAL.forEach(function (s) { TONES[s[0]] = { c: s[2], en: s[0] + ' · ' + s[1], es: s[0] + ' · ' + s[1] }; });
+  (function buildStains() {
+    var box = document.getElementById('v-tone'); if (!box) return;
+    DURASEAL.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.dataset.v = s[0]; b.title = s[0] + ' ' + s[1];
+      b.setAttribute('aria-label', 'DuraSeal ' + s[0] + ' ' + s[1]);
+      b.style.setProperty('--c', 'rgb(' + s[2].join(',') + ')');
+      if (s[0] === '112') b.className = 'on';
+      box.appendChild(b);
+    });
+    var name = document.getElementById('tone-name');
+    box.addEventListener('mouseover', function (e) { var b = e.target.closest('button'); if (b) name.textContent = TONES[b.dataset.v][lang]; });
+    box.addEventListener('mouseleave', function () { name.textContent = TONES[viz.tone][lang]; });
+  })();
   var PAT = { straight: ['Straight plank', 'Tabla recta'], herringbone: ['Herringbone', 'Espiga'], basket: ['Basketweave', 'Tejido de cesta'] };
   var FIN = { matte: ['Matte', 'Mate', .08], satin: ['Satin', 'Satinado', .35], gloss: ['Gloss', 'Brillante', .75] };
-  var viz = { pattern: 'straight', tone: 'natural', finish: 'satin' };
+  var viz = { pattern: 'straight', tone: '112', finish: 'satin' };
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function plank(ctx, x, y, w, h, base) {
