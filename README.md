@@ -4,7 +4,7 @@ Static site (HTML + CSS + JS), no build step or dependencies.
 
 ## Files
 - `index.html` - home page (English). Language toggle EN/ES translates in place; the page always starts in English.
-- `es/index.html` - same page, starts in Spanish (for the /es/ URL and hreflang).
+- `es/index.html` - Spanish page. **Generated**: after editing `index.html` or the ES texts in `main.js`, run `node tools/build-es.mjs` (keeps the Spanish <head>, rebuilds the body in Spanish).
 - `main.css` - styles of the current design (red/black/white from the logo).
 - `main.js` - translations (EN/ES), photo & video gallery, before/after slider, projects scroller, 3D floor visualizer, estimator, contact form (FormSubmit + WhatsApp).
 - `styles.css` / `script.js` - used by the `/locations/` pages and `404.html`.
@@ -40,3 +40,11 @@ To turn on the live reviews:
 4. `git push` → Cloudflare redeploys.
 
 Google requires showing each review's author and the Google attribution (already in the design) and does not allow storing reviews, so they are fetched live when the section comes into view.
+
+
+## SEO & AI search (GEO)
+- `sitemap.xml` – pages + 34 images + 20 videos (EN/ES). Update `<lastmod>` when content changes.
+- `robots.txt` – allows search engines and AI crawlers (GPTBot, PerplexityBot, ClaudeBot, Google-Extended…).
+- `llms.txt` – plain-language business summary for AI assistants. Keep it in sync with phone, services and areas.
+- Structured data (JSON-LD in the <head> of both pages): business with geo coordinates, Google Business Profile link, 8 services, FAQ.
+- Google Analytics: replace `G-XXXXXXXXXX` in the <head> of `index.html` and `es/index.html` with the real GA4 ID.

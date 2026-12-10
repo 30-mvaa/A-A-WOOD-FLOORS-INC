@@ -182,11 +182,15 @@
   };
 
   var lang = 'en';
+  // English texts: read from the page, or (on /es/, whose HTML is already Spanish) from assets/i18n-en.js
   var EN = {};
   var tNodes = document.querySelectorAll('[data-i18n]');
   var pNodes = document.querySelectorAll('[data-i18n-ph]');
-  tNodes.forEach(function (el) { EN[el.dataset.i18n] = el.innerHTML; });
-  pNodes.forEach(function (el) { EN[el.dataset.i18nPh] = el.placeholder; });
+  if (window.I18N_EN) { for (var k in window.I18N_EN) EN[k] = window.I18N_EN[k]; }
+  else {
+    tNodes.forEach(function (el) { EN[el.dataset.i18n] = el.innerHTML; });
+    pNodes.forEach(function (el) { EN[el.dataset.i18nPh] = el.placeholder; });
+  }
 
   function setLang(next) {
     lang = next;

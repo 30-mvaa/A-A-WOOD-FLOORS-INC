@@ -1,14 +1,30 @@
 # Robots.txt for A&A Wood Flooring, Inc.
 # Website: https://aawoodfloorsinc.com
 
+# All search engines
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin/
-Disallow: /*.json$
 
-# Crawl-delay for polite crawling
-Crawl-delay: 1
+# AI search and assistant crawlers: allowed, so AI answers describe the business correctly
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
+User-agent: CCBot
+Allow: /
+Disallow: /api/
 
-# XML Sitemap Location
+# Business summary for AI systems
+# https://aawoodfloorsinc.com/llms.txt
+
 Sitemap: https://aawoodfloorsinc.com/sitemap.xml
