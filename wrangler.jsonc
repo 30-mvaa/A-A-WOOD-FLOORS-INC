@@ -3,6 +3,13 @@
   "name": "a-a-wood-floors-inc",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-03",
+  // Only the real domain serves the site (no workers.dev / preview URLs)
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "aawoodfloorsinc.com", "custom_domain": true },
+    { "pattern": "www.aawoodfloorsinc.com", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true
   },
