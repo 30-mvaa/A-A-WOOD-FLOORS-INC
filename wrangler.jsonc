@@ -21,10 +21,10 @@
   },
   // Website form -> email (Cloudflare Email Routing must be enabled and this
   // address verified under Email > Email Routing > Destination addresses)
-  // Uncomment once Email Routing is enabled and the Gmail address is Verified:
-  // "send_email": [
-  //   { "name": "SEND_EMAIL", "destination_address": "aawoodflooring22@gmail.com" }
-  // ],
+  // Website form -> email via Cloudflare Email Routing (Gmail address verified)
+  "send_email": [
+    { "name": "SEND_EMAIL", "destination_address": "aawoodflooring22@gmail.com" }
+  ],
   "vars": {
     // Google Place ID of the A&A Wood Flooring Business Profile (starts with "ChIJ...").
     // Find it at: https://developers.google.com/maps/documentation/places/web-service/place-id
