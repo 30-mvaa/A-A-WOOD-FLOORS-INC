@@ -1213,4 +1213,7 @@ body{overflow-x:visible}
 .ftr-by a{color:inherit}
 .ftr-by a:hover{color:#fff}
 .by-logo img{display:block;width:120px;height:auto}
+.by-wa{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:6px;vertical-align:middle;border-radius:50%;background:#25D366}
+.by-wa svg{width:13px;height:13px;fill:#fff}
+.by-wa:hover{filter:brightness(1.1)}
 @media (max-width:760px){.ftr-by{padding-bottom:140px}}
