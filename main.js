@@ -949,7 +949,7 @@
       return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
     }).then(function (res) {
       var s = String(res.j.success);
-      if (res.ok && s === 'true') { msg.className = 'form-msg ok'; msg.textContent = MSG[lang].ok; form.reset(); return; }
+      if (res.ok && s === 'true') { track('generate_lead', { method: 'form' }); msg.className = 'form-msg ok'; msg.textContent = MSG[lang].ok; form.reset(); return; }
       if (/activat/i.test(res.j.message || '')) { showFallback('activate', d); return; }
       throw new Error(res.j.message || 'error');
     }).catch(function () { showFallback('fail', d); })
@@ -975,6 +975,15 @@
 
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+  // GA4 lead tracking: form, WhatsApp, phone and email clicks
+  function track(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {} }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (/wa\.me|whatsapp/i.test(h)) track('generate_lead', { method: 'whatsapp' });
+    else if (/^tel:/i.test(h)) track('generate_lead', { method: 'phone' });
+    else if (/^mailto:/i.test(h)) track('generate_lead', { method: 'email' });
   });
   // English always first on /; the /es/ page starts in Spanish
   setLang(document.documentElement.getAttribute('data-start') === 'es' ? 'es' : 'en');
