@@ -177,8 +177,8 @@
     es: ['Pisos de Madera', 'Diseños en Espiga', 'Lijado sin Polvo', 'Tintes a Medida', 'Escaleras y Molduras', 'Vinilo de Lujo']
   };
   var MSG = {
-    en: { req: 'Please fill out all required fields: Name, Phone Number and Project Location.', sending: 'Sending…', ok: 'Thank you! Your request was sent. An estimator will contact you shortly.', fail: 'We couldn’t reach our form service, so we opened your email app with your request already written — just press Send. You can also call (917) 930-4105 or use WhatsApp.', local: 'You opened the page as a local file, so we opened your email app with your request already written — just press Send. (The form sends automatically once the site is online.)', activate: 'The form still needs a one-time activation: the owner must confirm the FormSubmit email sent to aawoodflooring22@gmail.com. Meanwhile we opened your email app with your request — just press Send.', play: 'Play video: ' },
-    es: { req: 'Completa los campos obligatorios: Nombre, Teléfono y Ubicación del proyecto.', sending: 'Enviando…', ok: '¡Gracias! Tu solicitud fue enviada. Un estimador te contactará pronto.', fail: 'No pudimos conectar con el servicio del formulario, así que abrimos tu correo con la solicitud ya escrita — solo presiona Enviar. También puedes llamar al (917) 930-4105 o usar WhatsApp.', local: 'Abriste la página como archivo local, así que abrimos tu correo con la solicitud ya escrita — solo presiona Enviar. (El formulario envía automáticamente cuando el sitio está en internet.)', activate: 'El formulario necesita una activación única: el dueño debe confirmar el correo de FormSubmit enviado a aawoodflooring22@gmail.com. Mientras tanto abrimos tu correo con la solicitud — solo presiona Enviar.', play: 'Ver video: ' }
+    en: { req: 'Please fill out all required fields: Name, Phone Number and Project Location.', sending: 'Sending…', ok: 'Thank you! Your request was sent. An estimator will contact you shortly.', fail: 'We couldn’t reach our form service, so we opened your email app with your request already written — just press Send. You can also call (917) 930-4105 or use WhatsApp.', local: 'You opened the page as a local file, so we opened your email app with your request already written — just press Send. (The form sends automatically once the site is online.)', play: 'Play video: ' },
+    es: { req: 'Completa los campos obligatorios: Nombre, Teléfono y Ubicación del proyecto.', sending: 'Enviando…', ok: '¡Gracias! Tu solicitud fue enviada. Un estimador te contactará pronto.', fail: 'No pudimos conectar con el servicio del formulario, así que abrimos tu correo con la solicitud ya escrita — solo presiona Enviar. También puedes llamar al (917) 930-4105 o usar WhatsApp.', local: 'Abriste la página como archivo local, así que abrimos tu correo con la solicitud ya escrita — solo presiona Enviar. (El formulario envía automáticamente cuando el sitio está en internet.)', play: 'Ver video: ' }
   };
 
   var lang = 'en';
@@ -903,7 +903,7 @@
     grIO.observe(grSec);
   } else grLoad();
 
-  /* ================= FORM (FormSubmit → Gmail) + WhatsApp ================= */
+  /* ================= FORM (Cloudflare Email → FormSubmit → mailto) + WhatsApp ================= */
   var form = document.getElementById('form'), msg = document.getElementById('form-msg');
   function val(id) { return document.getElementById(id).value.trim(); }
   function data() {
@@ -932,26 +932,36 @@
     if (document.getElementById('hp').value) return;
     var d = data(); msg.className = 'form-msg';
     if (!d.name || !d.phone || !d.location) { msg.textContent = MSG[lang].req; return; }
-    // FormSubmit does not accept forms opened as a local file (double-click): go straight to email.
+    // Opened as a local file (double-click): no server to send through, go straight to email.
     if (location.protocol === 'file:') { showFallback('local', d); return; }
     msg.textContent = MSG[lang].sending;
     var btn = form.querySelector('[type=submit]'); btn.disabled = true;
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
-    fetch('https://formsubmit.co/ajax/aawoodflooring22@gmail.com', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, signal: ctrl ? ctrl.signal : undefined,
-      body: JSON.stringify({
+    var sig = ctrl ? ctrl.signal : undefined;
+    function post(url, body) {
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, signal: sig, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); });
+    }
+    // 1) Our own server (Cloudflare Email Routing)
+    post('/api/estimate', {
+      name: d.name, phone: d.phone, email: d.email, property: d.property, service: d.service,
+      location: d.location, area: d.area, notes: d.notes, lang: lang
+    }).then(function (res) {
+      if (res.ok && res.j.ok === true) return true;
+      throw new Error(res.j.error || 'estimate');
+    }).catch(function () {
+      // 2) Backup: FormSubmit (already activated for aawoodflooring22@gmail.com)
+      return post('https://formsubmit.co/ajax/aawoodflooring22@gmail.com', {
         name: d.name, phone: d.phone, email: d.email || 'Not provided', property_type: d.property, service: d.service,
         location: d.location, square_footage: d.area ? d.area + ' sq ft' : 'Not specified', notes: d.notes || 'None',
         language: lang.toUpperCase(), _subject: 'New Free Estimate Request - ' + d.name + ' (' + d.location + ')', _template: 'table', _captcha: 'false'
-      })
-    }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
-    }).then(function (res) {
-      var s = String(res.j.success);
-      if (res.ok && s === 'true') { track('generate_lead', { method: 'form' }); msg.className = 'form-msg ok'; msg.textContent = MSG[lang].ok; form.reset(); return; }
-      if (/activat/i.test(res.j.message || '')) { showFallback('activate', d); return; }
-      throw new Error(res.j.message || 'error');
+      }).then(function (res) {
+        if (res.ok && String(res.j.success) === 'true') return true;
+        throw new Error(res.j.message || 'formsubmit');
+      });
+    }).then(function () {
+      track('generate_lead', { method: 'form' }); msg.className = 'form-msg ok'; msg.textContent = MSG[lang].ok; form.reset();
     }).catch(function () { showFallback('fail', d); })
       .then(function () { clearTimeout(timer); btn.disabled = false; });
   });
