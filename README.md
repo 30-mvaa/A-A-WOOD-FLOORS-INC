@@ -22,3 +22,21 @@ Upload the whole folder to any static host (Netlify, Vercel, GitHub Pages, cPane
 ## Things to customize
 - Estimator price ranges: `data-r="4,7"` on each estimator button in `index.html` and `es/index.html` (price per sq ft, min,max).
 - Contact form: sends to aawoodflooring22@gmail.com through FormSubmit (the first submission sends a confirmation email you must accept once).
+
+
+## Google reviews (Google Business Profile)
+The "What Clients Say on Google" section asks `/api/google-reviews` for the rating, total reviews and up to 5 reviews.
+That route is the small Cloudflare Worker in `worker/index.js` (configured in `wrangler.jsonc`); everything else is served as static files.
+
+Until it is configured, the section shows a Google Map of the business with "See all reviews on Google" and "Write a review" buttons.
+
+To turn on the live reviews:
+1. Get the Place ID of the Business Profile (starts with `ChIJ...`) and put it in `wrangler.jsonc` → `vars.GOOGLE_PLACE_ID`.
+   Also put it in `data-place-id=""` on the `#google-reviews` section of `index.html` and `es/index.html` (used by the "Write a review" button).
+2. In Google Cloud: create a project, enable billing, enable **Places API (New)**, create an API key restricted to Places API,
+   and set a daily quota cap + budget alert so usage stays in the free monthly tier.
+3. Save the key as a Cloudflare secret (never in the code): `npx wrangler secret put GOOGLE_PLACES_KEY`
+   (or Cloudflare dashboard → Workers → a-a-wood-floors-inc → Settings → Variables and Secrets → add secret `GOOGLE_PLACES_KEY`).
+4. `git push` → Cloudflare redeploys.
+
+Google requires showing each review's author and the Google attribution (already in the design) and does not allow storing reviews, so they are fetched live when the section comes into view.

@@ -100,7 +100,7 @@
   /* ================= I18N — the site ALWAYS starts in English ================= */
   var ES = {
     'top.msg': 'Agendando instalaciones de primavera en NY • NJ • CT.', 'top.cta': 'Pide tu presupuesto gratis →',
-    'nav.home': 'Inicio', 'h8.lead': 'A&amp;A Wood Flooring, Inc. ofrece servicios de pisos residenciales y comerciales con precisión y dedicación. Desde una simple reparación hasta una instalación completa, tenemos licencia y seguro para cualquier proyecto. Llama al (917) 930-4105 y pide tu presupuesto gratis.', 'h8.services': 'Nuestros Servicios', 'h8.s1': 'Años de experiencia', 'h8.s2': 'Pisos terminados', 'h8.s3': 'Con licencia y seguro', 'h8.s4': 'Lijado sin polvo', 'nav.transform': 'Antes y Después', 'nav.projects': 'Proyectos',
+    'nav.home': 'Inicio', 'nav.google': 'Reseñas de Google', 'gr.kicker': 'Reseñas de Google', 'gr.title': 'Lo que Dicen Nuestros Clientes <span class="red-tx">en Google</span>', 'gr.loading': 'Cargando reseñas de Google…', 'gr.fbTitle': 'Lee nuestras reseñas en Google', 'gr.fbText': 'Mira lo que dicen propietarios de Nueva York, Nueva Jersey y Connecticut sobre A&amp;A Wood Flooring en nuestro Perfil de Empresa de Google.', 'gr.all': 'Ver todas las reseñas en Google', 'gr.write': 'Escribir una reseña', 'gr.attr': 'Reseñas de', 'h8.lead': 'A&amp;A Wood Flooring, Inc. ofrece servicios de pisos residenciales y comerciales con precisión y dedicación. Desde una simple reparación hasta una instalación completa, tenemos licencia y seguro para cualquier proyecto. Llama al (917) 930-4105 y pide tu presupuesto gratis.', 'h8.services': 'Nuestros Servicios', 'h8.s1': 'Años de experiencia', 'h8.s2': 'Pisos terminados', 'h8.s3': 'Con licencia y seguro', 'h8.s4': 'Lijado sin polvo', 'nav.transform': 'Antes y Después', 'nav.projects': 'Proyectos',
     'b.kicker': 'Con licencia y seguro · NY · NJ · CT', 'b.title': 'Pisos,<br><span class="red-tx">perfectos.</span>', 'b.lead': 'Instalación de madera, espiga a medida, lijado sin polvo HEPA y restauración — desde una simple reparación hasta una instalación completa, bien hecho desde la primera vez.', 'b.see': 'Ver proyectos ↓',
     'b.crew': 'Conoce a nuestro jefe de equipo', 'b.v1': 'Mira nuestro trabajo', 'b.v2': '10 videos reales en obra', 'b.rate': 'de clientes verificados en el Tri-State', 'b.quick': 'Presupuesto al instante', 'b.areas': 'Vamos a tu casa', 'b.areas2': 'Presupuesto gratis en sitio · Base en Meriden, CT',
     'ba.kicker': 'Antes y después', 'ba.title': 'Arrastra para Ver la <span class="red-tx">Transformación</span>', 'ba.p1': 'Borde decorativo', 'ba.p2': 'Escalera', 'ba.during': 'Durante la instalación', 'ba.after': 'Terminado',
@@ -196,6 +196,7 @@
     document.documentElement.lang = next;
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === next)); });
     if (typeof vizLabel === 'function' && document.getElementById('tone-name')) vizLabel();
+    if (typeof grRender === 'function' && grSec) { var _rl = grState; if (_rl === 'ready' || _rl === 'fallback') grRender(); else document.getElementById('gr-count').textContent = GR_TXT[next].loading; }
     if (typeof sayLine === 'function' && hsTrack) { sayLine(); hsLabels(); hsScroll(); }
     renderServiceList(); showService(svcIdx, true);
     renderWhy();
@@ -821,6 +822,82 @@
     if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); tx = null;
   });
 
+
+  /* ================= GOOGLE REVIEWS (Google Business Profile via /api/google-reviews) ================= */
+  var GR_TXT = {
+    en: { based: 'Based on {n} Google reviews', none: 'Google Business Profile', loading: 'Loading Google reviews…', more: 'Read more', less: 'Show less', on: 'on Google' },
+    es: { based: 'Basado en {n} reseñas de Google', none: 'Perfil de Empresa de Google', loading: 'Cargando reseñas de Google…', more: 'Leer más', less: 'Ver menos', on: 'en Google' }
+  };
+  var grSec = document.getElementById('google-reviews');
+  var grData = null, grState = 'idle';
+  function grEsc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function grStars(n) { var r = Math.round(n || 0), s = ''; for (var i = 1; i <= 5; i++) s += '<i class="' + (i <= r ? 'on' : '') + '">★</i>'; return s; }
+  function grLinks(placeId) {
+    var q = encodeURIComponent(grSec.dataset.query);
+    var cid = grSec.dataset.cid;
+    var all = (grData && grData.mapsUri) || (cid ? 'https://www.google.com/maps?cid=' + cid : (placeId ? 'https://www.google.com/maps/search/?api=1&query=' + q + '&query_place_id=' + placeId : 'https://www.google.com/maps/search/?api=1&query=' + q));
+    var write = placeId ? 'https://search.google.com/local/writereview?placeid=' + placeId : 'https://www.google.com/maps/search/?api=1&query=' + q;
+    document.getElementById('gr-all').href = all;
+    document.getElementById('gr-write').href = write;
+  }
+  function grFallback() {
+    grState = 'fallback';
+    var placeId = grSec.dataset.placeId;
+    document.getElementById('gr-list').innerHTML = '';
+    document.getElementById('gr-fallback').hidden = false;
+    var map = document.getElementById('gr-map');
+    if (!map.src) map.src = 'https://www.google.com/maps?q=' + encodeURIComponent(grSec.dataset.query) + (grSec.dataset.ll ? '&ll=' + grSec.dataset.ll + '&z=16' : '') + '&output=embed';
+    document.getElementById('gr-rating').textContent = '';
+    document.getElementById('gr-stars').style.display = 'none';
+    document.getElementById('gr-count').textContent = GR_TXT[lang].none;
+    grLinks(placeId);
+  }
+  function grRender() {
+    if (grState === 'fallback') { grFallback(); return; }
+    if (!grData) { document.getElementById('gr-count').textContent = GR_TXT[lang].loading; return; }
+    var d = grData, T = GR_TXT[lang];
+    document.getElementById('gr-fallback').hidden = true;
+    document.getElementById('gr-rating').textContent = d.rating ? d.rating.toFixed(1) : '—';
+    var st = document.getElementById('gr-stars'); st.style.display = ''; st.innerHTML = grStars(d.rating);
+    document.getElementById('gr-count').textContent = T.based.replace('{n}', (d.count || 0).toLocaleString('en-US'));
+    var list = document.getElementById('gr-list');
+    list.innerHTML = d.reviews.map(function (r) {
+      var long = r.text.length > 260;
+      var initial = grEsc((r.author || '?').trim().charAt(0).toUpperCase());
+      var avatar = r.photo ? '<img src="' + grEsc(r.photo) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span>' + initial + '</span>';
+      var name = r.authorUri ? '<a href="' + grEsc(r.authorUri) + '" target="_blank" rel="noopener nofollow">' + grEsc(r.author) + '</a>' : grEsc(r.author);
+      return '<article class="gr-card">' +
+        '<header><div class="gr-av">' + avatar + '</div><div><b>' + name + '</b><small>' + grEsc(r.time) + '</small></div>' +
+        '<svg class="g-mini" viewBox="0 0 48 48" aria-label="Google"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></header>' +
+        '<div class="gr-stars sm">' + grStars(r.rating) + '</div>' +
+        '<p class="gr-text' + (long ? ' clamp' : '') + '">' + grEsc(r.text) + '</p>' +
+        (long ? '<button type="button" class="gr-more">' + T.more + '</button>' : '') +
+        (r.reviewUri ? '<a class="gr-src" href="' + grEsc(r.reviewUri) + '" target="_blank" rel="noopener">' + T.on + ' ↗</a>' : '') +
+        '</article>';
+    }).join('');
+    grLinks(d.placeId);
+  }
+  document.getElementById('gr-list').addEventListener('click', function (e) {
+    var b = e.target.closest('.gr-more'); if (!b) return;
+    var p = b.previousElementSibling, open = p.classList.toggle('clamp');
+    b.textContent = open ? GR_TXT[lang].more : GR_TXT[lang].less;
+  });
+  function grLoad() {
+    if (grState !== 'idle') return; grState = 'loading';
+    if (location.protocol === 'file:') { grFallback(); return; }
+    fetch('/api/google-reviews?lang=' + lang, { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (!d || !d.configured || !d.reviews) { if (d && d.placeId) grSec.dataset.placeId = d.placeId; grFallback(); return; }
+        grData = d; grState = 'ready'; grRender();
+      })
+      .catch(grFallback);
+  }
+  grLinks(grSec.dataset.placeId);
+  if ('IntersectionObserver' in window) {
+    var grIO = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { grIO.disconnect(); grLoad(); } }, { rootMargin: '300px 0px' });
+    grIO.observe(grSec);
+  } else grLoad();
 
   /* ================= FORM (FormSubmit → Gmail) + WhatsApp ================= */
   var form = document.getElementById('form'), msg = document.getElementById('form-msg');

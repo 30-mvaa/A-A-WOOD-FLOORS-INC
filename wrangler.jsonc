@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "a-a-wood-floors-inc",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-03",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    // Google Place ID of the A&A Wood Flooring Business Profile (starts with "ChIJ...").
+    // Find it at: https://developers.google.com/maps/documentation/places/web-service/place-id
+    "GOOGLE_PLACE_ID": "ChIJXXx3qN5gAysRDHV_Yax56c4"
+  }
+  // The API key is a secret, never put it here. Run once:
+  //   npx wrangler secret put GOOGLE_PLACES_KEY
+}
