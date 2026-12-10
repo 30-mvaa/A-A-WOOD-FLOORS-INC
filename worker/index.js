@@ -19,6 +19,12 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // One canonical address: www.aawoodfloorsinc.com -> aawoodfloorsinc.com (301, keeps path and query)
+    if (url.hostname.startsWith('www.')) {
+      url.hostname = url.hostname.slice(4);
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === '/api/google-reviews') return googleReviews(url, env);
     return env.ASSETS.fetch(request);
   }
