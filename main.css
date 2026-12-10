@@ -1205,3 +1205,12 @@ body{overflow-x:visible}
   .gr-attr{margin-left:0;width:100%}
 }
 .gr-summary b:empty{display:none}
+
+/* Credit: TAT Studio */
+.ftr-by{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;text-align:center}
+.ftr-by p{margin:0}
+.ftr-by b{color:var(--white);font-weight:600}
+.ftr-by a{color:inherit}
+.ftr-by a:hover{color:#fff}
+.by-logo img{display:block;width:120px;height:auto}
+@media (max-width:760px){.ftr-by{padding-bottom:140px}}
