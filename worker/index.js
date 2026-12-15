@@ -2,6 +2,7 @@
  * A&A Wood Flooring — Cloudflare Worker
  *
  * Serves the static site (assets) and two small API routes:
+ *   GET  /review                -> redirects to the Google review box (QR codes)
  *   GET  /api/google-reviews?lang=en|es
  *   POST /api/estimate   -> emails the free-estimate form to the owner
  *                           through Cloudflare Email Routing (binding SEND_EMAIL)
@@ -28,6 +29,13 @@ export default {
       if (url.hostname.startsWith('www.')) url.hostname = url.hostname.slice(4);
       url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
+    }
+    // Short link for review cards / QR codes: aawoodfloorsinc.com/review -> Google "write a review" box
+    if (url.pathname === '/review' || url.pathname === '/review/') {
+      const pid = (env.GOOGLE_PLACE_ID || '').trim();
+      const dest = pid ? 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(pid)
+                       : 'https://www.google.com/maps?cid=14909581822663816460';
+      return Response.redirect(dest, 302);
     }
     if (url.pathname === '/api/google-reviews') return googleReviews(url, env);
     if (url.pathname === '/api/estimate') return estimate(request, env);

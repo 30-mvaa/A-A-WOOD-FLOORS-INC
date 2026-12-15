@@ -1217,3 +1217,10 @@ body{overflow-x:visible}
 .by-wa svg{width:13px;height:13px;fill:#fff}
 .by-wa:hover{filter:brightness(1.1)}
 @media (max-width:760px){.ftr-by{padding-bottom:140px}}
+
+/* Footer links to service and area pages */
+.ftr-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:13px}
+.ftr-links span{color:var(--silver);font-weight:600}
+.ftr-links span:not(:first-child){margin-left:10px}
+.ftr-links a{color:var(--mut)}
+.ftr-links a:hover{color:#fff}

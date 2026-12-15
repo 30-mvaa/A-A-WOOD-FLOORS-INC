@@ -217,26 +217,56 @@
   </url>
   <url>
     <loc>https://aawoodfloorsinc.com/locations/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://aawoodfloorsinc.com/locations/new-york/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://aawoodfloorsinc.com/locations/new-jersey/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://aawoodfloorsinc.com/locations/connecticut/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aawoodfloorsinc.com/hardwood-floor-refinishing-meriden-ct/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://aawoodfloorsinc.com/assets/pages/refinish-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://aawoodfloorsinc.com/assets/pages/refinish-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://aawoodfloorsinc.com/assets/pages/refinish-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://aawoodfloorsinc.com/assets/pages/refinish-3.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aawoodfloorsinc.com/herringbone-floor-installation/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://aawoodfloorsinc.com/assets/pages/inlay-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://aawoodfloorsinc.com/assets/pages/inlay-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://aawoodfloorsinc.com/assets/pages/inlay-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://aawoodfloorsinc.com/assets/pages/herringbone-3d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aawoodfloorsinc.com/dustless-floor-sanding-fairfield-county/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://aawoodfloorsinc.com/assets/pages/dustless-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://aawoodfloorsinc.com/assets/pages/dustless-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://aawoodfloorsinc.com/assets/pages/dustless-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://aawoodfloorsinc.com/assets/pages/dustless-3.webp</image:loc></image:image>
   </url>
 </urlset>

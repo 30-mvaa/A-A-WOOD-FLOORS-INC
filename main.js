@@ -170,7 +170,7 @@
     'ct.name': 'Nombre completo *', 'ct.tel': 'Teléfono *', 'ct.email': 'Correo electrónico (opcional)', 'ct.loc': 'Ubicación del proyecto * (Ciudad / ZIP)', 'ct.area': 'Área aproximada (pie²)', 'ct.notes': 'Cuéntanos sobre tu proyecto (tipo de madera, fechas, cuartos)…',
     'ct.send': 'Solicitar Presupuesto Gratis', 'ct.wa': 'Enviar por WhatsApp',
     'ct.priv': 'Respetamos tu privacidad. Tu información solo se usa para darte tu presupuesto y nunca se comparte con terceros.',
-    'ft.tag': 'Calidad • Diseño • Durabilidad · Con Licencia y Seguro Completo', 'ft.areas': 'Zonas de servicio: Nueva York, Nueva Jersey y Connecticut (base en Meriden, CT)', 'ft.by': 'Realizado por', 'ft.byc': 'Contacto'
+    'ft.tag': 'Calidad • Diseño • Durabilidad · Con Licencia y Seguro Completo', 'ft.areas': 'Zonas de servicio: Nueva York, Nueva Jersey y Connecticut (base en Meriden, CT)', 'ft.svc': 'Servicios:', 'ft.loc': 'Zonas:', 'ft.by': 'Realizado por', 'ft.byc': 'Contacto'
   };
   var ROT = {
     en: ['Hardwood Floors', 'Herringbone Patterns', 'Dustless Sanding', 'Custom Staining', 'Staircases & Trim', 'Luxury Vinyl'],
